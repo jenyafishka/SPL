@@ -350,8 +350,6 @@ SPL/
 ├── build/              # Temporary build folder (cleaned after)
 ├── docs/               # Multi-language documentation
 │   └── index.html      # 6 languages, 12 sections
-├── premier.html        # Interactive presentation (5 slides)
-├── premere.html        # Legacy page
 └── examples/           # Example .spplc programs
     ├── hello.spplc
     ├── function.spplc
