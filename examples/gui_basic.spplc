@@ -1,0 +1,21 @@
+!add(Lib "iostring")
+!add(Lib "gui")
+
+registry(Main)
+  # Set window title
+  set_window_title("SPL Пример GUI")
+
+  # Create an input field for name
+  name_id = input_field(20, 20, 250, "Arial 14")
+
+  # Create a button to greet
+  btn_id = button_create("Приветствовать", 20, 60, 150, 30, "lightgreen")
+
+  # Create a button to show message
+  btn_id2 = button_create("Сообщение", 180, 60, 150, 30, "lightblue")
+
+  # Label to display result
+  draw_label("Результат:", 20, 110, "Arial 14", "black")
+
+  # Loop forever
+  window_loop()

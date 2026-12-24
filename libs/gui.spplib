@@ -1,0 +1,106 @@
+@lib name="gui"
+@lib version="1.0"
+@lib description="GUI library for SPL: buttons, input fields, message boxes, and number output. Uses Python tkinter under the hood."
+
+[exports]
+button_create = python.button_create
+input_field = python.input_field
+show_message = python.show_message
+get_input = python.get_input
+clear_screen = python.clear_screen
+draw_label = python.draw_label
+set_window_title = python.set_window_title
+window_loop = python.window_loop
+button_click = python.button_click
+input_get_text = python.input_get_text
+set_button_color = python.set_button_color
+set_input_font = python.set_input_font
+
+[python]
+import tkinter as tk
+from tkinter import messagebox
+
+_root = None
+_buttons = {}
+_inputs = {}
+_labels = {}
+
+def _ensure_root():
+    global _root
+    if _root is None:
+        _root = tk.Tk()
+        _root.withdraw()
+    return _root
+
+def button_create(label, x=10, y=10, width=10, height=1, color="systembuttonface"):
+    root = _ensure_root()
+    btn = tk.Button(root, text=label, width=width, height=height, bg=color)
+    btn.place(x=x, y=y)
+    btn_id = str(len(_buttons))
+    _buttons[btn_id] = btn
+    def on_click():
+        _button_click(btn_id)
+    btn.configure(command=on_click)
+    return btn_id
+
+def input_field(x=10, y=30, width=20, font="Arial 12"):
+    root = _ensure_root()
+    entry = tk.Entry(root, width=width, font=font)
+    entry.place(x=x, y=y)
+    inp_id = str(len(_inputs))
+    _inputs[inp_id] = entry
+    return inp_id
+
+def show_message(title, message, type="info"):
+    root = _ensure_root()
+    if type == "info":
+        messagebox.showinfo(title, message)
+    elif type == "warning":
+        messagebox.showwarning(title, message)
+    elif type == "error":
+        messagebox.showerror(title, message)
+
+def get_input(inp_id):
+    root = _ensure_root()
+    if inp_id in _inputs:
+        return _inputs[inp_id].get()
+    return ""
+
+def clear_screen():
+    root = _ensure_root()
+    for widget in _root.winfo_children():
+        widget.destroy()
+    _buttons.clear()
+    _inputs.clear()
+    _labels.clear()
+
+def draw_label(text, x=10, y=50, font="Arial 12", color="black"):
+    root = _ensure_root()
+    lbl = tk.Label(root, text=text, font=font, fg=color)
+    lbl.place(x=x, y=y)
+    lbl_id = str(len(_labels))
+    _labels[lbl_id] = lbl
+    return lbl_id
+
+def set_window_title(title):
+    root = _ensure_root()
+    root.title(title)
+
+def window_loop():
+    global _root
+    if _root is not None:
+        _root.mainloop()
+
+def button_click(btn_id):
+    pass
+
+def input_get_text(inp_id):
+    return get_input(inp_id)
+
+def set_button_color(btn_id, color):
+    if btn_id in _buttons:
+        _buttons[btn_id].configure(bg=color)
+
+def set_input_font(inp_id, font):
+    if inp_id in _inputs:
+        _inputs[inp_id].configure(font=font)

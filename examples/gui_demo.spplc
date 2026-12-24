@@ -1,0 +1,21 @@
+!add(Lib "iostring")
+!add(Lib "gui")
+
+registry(Main)
+  # Set window title
+  set_window_title("SPL GUI Demo")
+
+  # Create a label
+  draw_label("SPL GUI Пример", 20, 20, "Arial 16", "blue")
+
+  # Create an input field
+  input_id = input_field(20, 50, 200, "Arial 14")
+
+  # Create a button that shows the input when clicked
+  btn_id = button_create("Показать ввод", 20, 90, 120, 30, "lightblue")
+
+  # Create a button to clear
+  button_create("Очистить", 150, 90, 100, 30, "lightcoral")
+
+  # Main loop - wait for events
+  window_loop()
