@@ -50,8 +50,6 @@ SPL/
 ├── build/              # Temporary build artifacts (cleaned after)
 ├── libs/               # Library files (.spplib)
 ├── docs/               # Documentation (index.html in 6 languages)
-├── premier.html        # Interactive 5-slide presentation
-├── premere.html        # Legacy premiere page
 └── examples/           # Example .spplc programs
 ```
 
