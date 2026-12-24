@@ -1,0 +1,59 @@
+@lib name="geometry"
+@lib version="1.0"
+@lib description="Геометрия и числа / Geometry: circle_area, circle_perimeter, rect_area, rect_perimeter, triangle_area, sqrt, factorial, gcd, lcm, is_prime"
+
+[exports]
+circle_area = python.circle_area
+circle_perimeter = python.circle_perimeter
+rect_area = python.rect_area
+rect_perimeter = python.rect_perimeter
+triangle_area = python.triangle_area
+sqrt = python.sqrt_val
+factorial = python.factorial_val
+gcd = python.gcd_val
+lcm = python.lcm_val
+is_prime = python.is_prime
+
+[python]
+import math as _math
+
+def circle_area(r):
+    return _math.pi * float(r) ** 2
+
+def circle_perimeter(r):
+    return 2 * _math.pi * float(r)
+
+def rect_area(w, h):
+    return float(w) * float(h)
+
+def rect_perimeter(w, h):
+    return 2 * (float(w) + float(h))
+
+def triangle_area(base, height):
+    return float(base) * float(height) / 2
+
+def sqrt_val(x):
+    if float(x) < 0:
+        raise ValueError("Square root of a negative number")
+    return _math.sqrt(float(x))
+
+def factorial_val(n):
+    n = int(n)
+    if n < 0:
+        raise ValueError("Factorial needs a non-negative integer")
+    return _math.factorial(n)
+
+def gcd_val(a, b):
+    return _math.gcd(int(a), int(b))
+
+def lcm_val(a, b):
+    return abs(int(a) * int(b)) // _math.gcd(int(a), int(b))
+
+def is_prime(n):
+    n = int(n)
+    if n < 2:
+        return False
+    for i in range(2, int(_math.isqrt(n)) + 1):
+        if n % i == 0:
+            return False
+    return True

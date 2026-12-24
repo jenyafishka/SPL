@@ -1,0 +1,16 @@
+!add(Lib "iostring")
+registry(Main)
+  x = 7
+  is_big = x > 5
+  if (is_big)
+    print{"x is big"}
+  else
+    print{"x is small"}
+  end
+
+  if (x == 7 and not false)
+    print{"x is exactly 7"}
+  else
+    print{"unexpected"}
+  end
+  Give(Code: 0)

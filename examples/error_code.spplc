@@ -1,0 +1,4 @@
+!add(Lib "iostring")
+registry(Main)
+  print{"Exit with code 3"}
+  Give(Code: 3)

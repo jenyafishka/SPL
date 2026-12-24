@@ -1,0 +1,13 @@
+!add(Lib "iostring")
+!add(Lib "string")
+!add(Lib "random")
+!add(Lib "convert")
+!add(Lib "json")
+registry(Main)
+  print{upper("hello spl")}
+  print{reverse("abcdef")}
+  print{"Random 1..10:"}
+  print{random_int(1, 10)}
+  print{to_int("42") + 8}
+  print{to_json("ok")}
+  Give(Code: 0)

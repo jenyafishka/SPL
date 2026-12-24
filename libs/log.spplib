@@ -1,0 +1,51 @@
+@lib name="log"
+@lib version="1.0"
+@lib description="Логирование / Logging: log_info, log_warn, log_error, log_debug, log_to_file, log_history, log_clear"
+
+[exports]
+log_info = python.log_info
+log_warn = python.log_warn
+log_error = python.log_error
+log_debug = python.log_debug
+log_to_file = python.log_to_file
+log_history = python.log_history
+log_clear = python.log_clear
+
+[python]
+import datetime as _dt
+_HISTORY = []
+_LOG_FILE = None
+
+def _write(level, message):
+    stamp = _dt.datetime.now().strftime("%H:%M:%S")
+    line = "[" + stamp + "] [" + level + "] " + str(message)
+    _HISTORY.append(line)
+    print(line)
+    if _LOG_FILE:
+        with open(_LOG_FILE, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    return line
+
+def log_info(message):
+    return _write("INFO", message)
+
+def log_warn(message):
+    return _write("WARN", message)
+
+def log_error(message):
+    return _write("ERROR", message)
+
+def log_debug(message):
+    return _write("DEBUG", message)
+
+def log_to_file(path):
+    global _LOG_FILE
+    _LOG_FILE = str(path)
+    return _LOG_FILE
+
+def log_history():
+    return list(_HISTORY)
+
+def log_clear():
+    _HISTORY.clear()
+    return True

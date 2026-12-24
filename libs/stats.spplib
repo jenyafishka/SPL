@@ -1,0 +1,72 @@
+@lib name="stats"
+@lib version="1.0"
+@lib description="Статистика / Statistics: mean, median, mode, sum_val, min_val, max_val, variance, std_dev, percent, count"
+
+[exports]
+mean = python.mean_val
+median = python.median_val
+mode = python.mode_val
+sum_val = python.sum_val
+min_val = python.min_val
+max_val = python.max_val
+variance = python.variance_val
+std_dev = python.std_dev_val
+percent = python.percent_val
+count = python.count_val
+
+[python]
+import statistics as _st
+
+def _nums(items):
+    return [float(x) for x in items]
+
+def mean_val(items):
+    data = _nums(items)
+    if not data:
+        raise ValueError("Empty data")
+    return _st.mean(data)
+
+def median_val(items):
+    data = _nums(items)
+    if not data:
+        raise ValueError("Empty data")
+    return _st.median(data)
+
+def mode_val(items):
+    data = list(items)
+    if not data:
+        raise ValueError("Empty data")
+    return _st.mode(data)
+
+def sum_val(items):
+    return sum(_nums(items))
+
+def min_val(items):
+    data = _nums(items)
+    if not data:
+        raise ValueError("Empty data")
+    return min(data)
+
+def max_val(items):
+    data = _nums(items)
+    if not data:
+        raise ValueError("Empty data")
+    return max(data)
+
+def variance_val(items):
+    data = _nums(items)
+    if len(data) < 2:
+        raise ValueError("Need at least two values")
+    return _st.variance(data)
+
+def std_dev_val(items):
+    data = _nums(items)
+    if len(data) < 2:
+        raise ValueError("Need at least two values")
+    return _st.stdev(data)
+
+def percent_val(part, total):
+    return 100.0 * float(part) / float(total)
+
+def count_val(items):
+    return len(list(items))

@@ -1,0 +1,56 @@
+MESSAGES = {
+    "en": {
+        "banner": "SPL v0.1",
+        "hint": "Enter the name of a .spplc file (or path). Empty Enter - prompt again, exit - quit.",
+        "prompt": "\nEnter SPL file name (.spplc): ",
+        "exit": "Exit.",
+        "empty_name": "File name is empty.",
+        "not_found": "Error: file not found: {path}",
+        "check_path": "Check the name/path. Example: examples/hello.spplc",
+        "file": "[SPL] File: {path}",
+        "run": "[SPL] Run: {path}",
+        "skip_build": "[SPL] .exe build skipped (build_exe=false)",
+        "wait_enter": "\nPress Enter to return to the program input...",
+        "error": "Error: {msg}",
+        "internal": "Internal error: {msg}",
+        "build_creating": "[SPL] Building .exe: {name}.exe",
+        "build_start_failed": "[SPL] Could not start .exe build: {msg}",
+        "build_failed": "[SPL] Could not build .exe.",
+        "build_details": "[SPL] Build details:",
+        "build_pip": "[SPL] PyInstaller is required to build .exe: pip install pyinstaller",
+        "build_created": "[SPL] EXE created: {path}",
+        "build_missing": "[SPL] Build finished, but file not found: {path}",
+        "exit_code": "[SPL] Exit code {code}: {info}",
+        "exe_wait_enter": "\nPress Enter to close the window...",
+    },
+    "ru": {
+        "banner": "SPL v0.1",
+        "hint": "Введите имя .spplc файла (или путь). Пустой Enter - повтор ввода, exit - выход.",
+        "prompt": "\nВведите имя файла SPL (.spplc): ",
+        "exit": "Выход.",
+        "empty_name": "Ошибка: имя файла пустое.",
+        "not_found": "Ошибка: файл не найден: {path}",
+        "check_path": "Проверьте имя/путь. Пример: examples/hello.spplc",
+        "file": "[SPL] Файл: {path}",
+        "run": "[SPL] Запуск: {path}",
+        "skip_build": "[SPL] Сборка .exe пропущена (build_exe=false)",
+        "wait_enter": "\nНажмите Enter, чтобы вернуться к вводу программы...",
+        "error": "Ошибка: {msg}",
+        "internal": "Внутренняя ошибка: {msg}",
+        "build_creating": "[SPL] Создание .exe: {name}.exe",
+        "build_start_failed": "[SPL] Не удалось запустить сборку .exe: {msg}",
+        "build_failed": "[SPL] Не удалось создать .exe.",
+        "build_details": "[SPL] Детали сборки:",
+        "build_pip": "[SPL] Для сборки .exe нужен PyInstaller: pip install pyinstaller",
+        "build_created": "[SPL] EXE создан: {path}",
+        "build_missing": "[SPL] Сборка завершена, но файл не найден: {path}",
+        "exit_code": "[SPL] Код завершения {code}: {info}",
+        "exe_wait_enter": "\nНажмите Enter, чтобы закрыть окно...",
+    },
+}
+
+
+def t(lang, key, **kwargs):
+    table = MESSAGES.get(lang, MESSAGES["en"])
+    text = table.get(key, MESSAGES["en"].get(key, key))
+    return text.format(**kwargs) if kwargs else text

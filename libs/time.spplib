@@ -1,0 +1,61 @@
+@lib name="time"
+@lib version="1.0"
+@lib description="Запрос времени и даты / Date and time: now_time, now_date, timestamp, sleep, year, month, day, hour, minute, second, weekday, format_now"
+
+[exports]
+now_time = python.now_time
+now_date = python.now_date
+timestamp = python.timestamp
+sleep = python.sleep_sec
+year = python.year
+month = python.month
+day = python.day
+hour = python.hour
+minute = python.minute
+second = python.second
+weekday = python.weekday
+format_now = python.format_now
+
+[python]
+import time as _time
+import datetime as _dt
+
+def now_time():
+    return _dt.datetime.now().strftime("%H:%M:%S")
+
+def now_date():
+    return _dt.datetime.now().strftime("%Y-%m-%d")
+
+def timestamp():
+    return int(_time.time())
+
+def sleep_sec(seconds=1):
+    _time.sleep(float(seconds))
+    return None
+
+def _now():
+    return _dt.datetime.now()
+
+def year():
+    return _now().year
+
+def month():
+    return _now().month
+
+def day():
+    return _now().day
+
+def hour():
+    return _now().hour
+
+def minute():
+    return _now().minute
+
+def second():
+    return _now().second
+
+def weekday():
+    return _now().weekday()
+
+def format_now(fmt="%Y-%m-%d %H:%M:%S"):
+    return _now().strftime(str(fmt))

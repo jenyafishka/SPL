@@ -1,0 +1,50 @@
+@lib name="string"
+@lib version="1.0"
+@lib description="Работа со строками / String tools: upper, lower, strip, replace, contains, starts_with, ends_with, length, split, reverse, join_text"
+
+[exports]
+upper = python.upper_text
+lower = python.lower_text
+strip = python.strip_text
+replace = python.replace_text
+contains = python.contains_text
+starts_with = python.starts_with
+ends_with = python.ends_with
+length = python.length_text
+split = python.split_text
+reverse = python.reverse_text
+join_text = python.join_text
+
+[python]
+def upper_text(text):
+    return str(text).upper()
+
+def lower_text(text):
+    return str(text).lower()
+
+def strip_text(text):
+    return str(text).strip()
+
+def replace_text(text, old, new):
+    return str(text).replace(str(old), str(new))
+
+def contains_text(text, sub):
+    return str(sub) in str(text)
+
+def starts_with(text, prefix):
+    return str(text).startswith(str(prefix))
+
+def ends_with(text, suffix):
+    return str(text).endswith(str(suffix))
+
+def length_text(text):
+    return len(str(text))
+
+def split_text(text, sep=" "):
+    return str(text).split(str(sep))
+
+def reverse_text(text):
+    return str(text)[::-1]
+
+def join_text(parts, sep=" "):
+    return str(sep).join(str(p) for p in parts)

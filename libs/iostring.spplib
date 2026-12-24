@@ -1,0 +1,7 @@
+@lib name="iostring"
+@lib version="1.0"
+@lib description="Базовые функции ввода/вывода для SPL"
+
+[exports]
+print = builtin.print
+input = builtin.input

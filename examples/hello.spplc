@@ -1,0 +1,4 @@
+!add(Lib "iostring")
+registry(Main)
+  print{"Hello World!"}
+  Give(Code: 0)

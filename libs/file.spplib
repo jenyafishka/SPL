@@ -1,0 +1,36 @@
+@lib name="file"
+@lib version="1.0"
+@lib description="Работа с файлами / File operations: read_file, write_file, append_file, file_exists, delete_file"
+
+[exports]
+read_file = python.read_file
+write_file = python.write_file
+append_file = python.append_file
+file_exists = python.file_exists
+delete_file = python.delete_file
+
+[python]
+import os as _os
+
+def read_file(path):
+    with open(str(path), "r", encoding="utf-8") as f:
+        return f.read()
+
+def write_file(path, text):
+    with open(str(path), "w", encoding="utf-8") as f:
+        f.write(str(text))
+    return True
+
+def append_file(path, text):
+    with open(str(path), "a", encoding="utf-8") as f:
+        f.write(str(text))
+    return True
+
+def file_exists(path):
+    return _os.path.isfile(str(path))
+
+def delete_file(path):
+    if _os.path.isfile(str(path)):
+        _os.remove(str(path))
+        return True
+    return False

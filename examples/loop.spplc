@@ -1,0 +1,22 @@
+!add(Lib "iostring")
+registry(Main)
+  i = 1
+  sum = 0
+  while (i <= 5)
+    sum = sum + i
+    i = i + 1
+  end
+  print{"Sum 1..5 =" }
+  print{sum}
+
+  a = 10
+  b = 3
+  print{"a + b ="}
+  print{a + b}
+  print{"a - b ="}
+  print{a - b}
+  print{"a * b ="}
+  print{a * b}
+  print{"a / b ="}
+  print{a / b}
+  Give(Code: 0)

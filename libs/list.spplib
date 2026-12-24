@@ -1,0 +1,56 @@
+@lib name="list"
+@lib version="1.0"
+@lib description="Списки / List helpers: make_list, size, first, last, push, pop, contains_item, sort_list, join_list"
+
+[exports]
+make_list = python.make_list
+size = python.size_list
+first = python.first_item
+last = python.last_item
+push = python.push_item
+pop = python.pop_item
+contains_item = python.contains_item
+sort_list = python.sort_list
+join_list = python.join_list
+
+[python]
+def make_list(*items):
+    return list(items)
+
+def size_list(items):
+    return len(list(items))
+
+def first_item(items):
+    data = list(items)
+    if not data:
+        raise ValueError("List is empty")
+    return data[0]
+
+def last_item(items):
+    data = list(items)
+    if not data:
+        raise ValueError("List is empty")
+    return data[-1]
+
+def push_item(items, value):
+    data = list(items)
+    data.append(value)
+    return data
+
+def pop_item(items):
+    data = list(items)
+    if not data:
+        raise ValueError("List is empty")
+    value = data.pop()
+    return {"list": data, "value": value}
+
+def contains_item(items, value):
+    return value in list(items)
+
+def sort_list(items, reverse=False):
+    data = list(items)
+    data.sort(reverse=bool(reverse))
+    return data
+
+def join_list(items, sep=", "):
+    return str(sep).join(str(x) for x in items)

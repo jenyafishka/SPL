@@ -1,0 +1,1946 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPL — Documentation</title>
+  <style>
+    :root { --bg:#0f172a; --panel:#111827; --panel-2:#0b1220; --text:#e5e7eb; --muted:#9ca3af; --accent:#60a5fa; --accent-2:#34d399; --border:#243041; --code:#0a1020; }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(180deg,#0b1220 0%,#0f172a 100%);color:var(--text);line-height:1.55}
+    .wrap{max-width:1100px;margin:0 auto;padding:24px}
+    header,.card{background:rgba(17,24,39,.88);border:1px solid var(--border);border-radius:14px;padding:20px}
+    header{margin-bottom:20px}
+    h1,h2,h3{margin:0 0 12px;line-height:1.2}
+    h1{font-size:32px} h2{font-size:24px;margin-top:8px} h3{font-size:18px;margin-top:16px}
+    p{margin:8px 0 12px} .muted{color:var(--muted)}
+    .grid{display:grid;gap:16px}
+    code,pre{font-family:Consolas,"Courier New",monospace;font-size:14px}
+    pre{background:var(--code);border:1px solid var(--border);border-radius:10px;padding:14px;overflow:auto;margin:10px 0 14px;white-space:pre-wrap}
+    .inline{background:#0a1222;border:1px solid var(--border);padding:1px 6px;border-radius:6px}
+    ul{margin:8px 0 12px 20px} li{margin:6px 0}
+    table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:14px}
+    th,td{border:1px solid var(--border);padding:10px;vertical-align:top;text-align:left}
+    th{background:#0d1628}
+    .tag{display:inline-block;padding:3px 8px;border-radius:999px;background:#10233f;border:1px solid #1f3b66;color:#beddff;font-size:12px;margin-right:6px;margin-bottom:6px}
+    .note{border-left:4px solid var(--accent-2);padding:10px 12px;background:#0b1a18;border-radius:8px;margin:10px 0 14px}
+    .lang-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .lang-btn{background:#0d1b2e;color:var(--text);border:1px solid var(--border);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:14px}
+    .lang-btn.active{background:#17345f;border-color:#3b82f6;color:#fff}
+    .lang{display:none}
+    .lang.active{display:block}
+    footer{color:var(--muted);padding:10px 4px 30px;font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1 id="title">SPL (Simple Programming Language) — Documentation v0.1</h1>
+      <p class="muted" id="subtitle">A simple educational programming language with easy syntax, implemented in Python.</p>
+      <div>
+        <span class="tag">Python runtime</span><span class="tag">.spplc</span><span class="tag">.spplib</span><span class="tag">MVP</span>
+      </div>
+      <div class="lang-bar" aria-label="Language selector">
+        <button class="lang-btn active" data-lang-btn="ru">Русский</button>
+        <button class="lang-btn" data-lang-btn="en">English</button>
+        <button class="lang-btn" data-lang-btn="zh">中文</button>
+        <button class="lang-btn" data-lang-btn="id">Bahasa Indonesia</button>
+        <button class="lang-btn" data-lang-btn="ko">한국어</button>
+        <button class="lang-btn" data-lang-btn="mu">Муринский</button>
+      </div>
+    </header>
+
+    <!-- RUSSIAN -->
+    <div class="lang active" data-lang="ru">
+      <div class="grid">
+        <section class="card">
+          <h2>1. Что такое SPL</h2>
+          <p><strong>SPL</strong> — это небольшой интерпретируемый язык с простым синтаксисом. Исходный код пишется в файлах <code class="inline">.spplc</code>, а запуск выполняется через Python-скрипт <code class="inline">spl.py</code>.</p>
+          <p>Поддерживаются базовые конструкции: переменные, типы <code class="inline">integer</code>, <code class="inline">string</code>, <code class="inline">bool</code>, условия <code class="inline">if/else</code>, цикл <code class="inline">while</code>, арифметика и подключение библиотек.</p>
+        </section>
+        <section class="card">
+          <h2>2. Быстрый старт</h2>
+          <h3>Запуск</h3>
+          <pre>python spl.py</pre>
+          <p>После запуска программа попросит имя файла:</p>
+          <pre>Введите имя файла SPL (.spplc): hello</pre>
+          <p>Можно ввести имя с расширением (<code class="inline">hello.spplc</code>) или без него (<code class="inline">hello</code>). Также можно указать путь, например <code class="inline">examples/hello</code>.</p>
+          <h3>Минимальный пример</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  print{"Hello World!"}
+  Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>3. Синтаксис языка</h2>
+          <h3>3.1 Структура программы</h3>
+          <ul>
+            <li><code class="inline">!add(Lib "name")</code> — подключение библиотеки из папки <code class="inline">libs/</code>.</li>
+            <li><code class="inline">registry(Main)</code> — точка входа в программу.</li>
+            <li>Блоки кода записываются с отступами (рекомендуется 2 пробела).</li>
+            <li>Для блоков <code class="inline">if</code> и <code class="inline">while</code> используется закрывающее слово <code class="inline">end</code>.</li>
+            <li>Комментарии начинаются с <code class="inline">#</code>.</li>
+          </ul>
+          <h3>3.2 Типы данных</h3>
+          <table><thead><tr><th>Тип</th><th>Пример</th><th>Описание</th></tr></thead><tbody>
+            <tr><td><code>integer</code></td><td><code>0</code>, <code>42</code>, <code>-7</code></td><td>Целые числа</td></tr>
+            <tr><td><code>string</code></td><td><code>"Hello"</code></td><td>Строки в двойных кавычках</td></tr>
+            <tr><td><code>bool</code></td><td><code>true</code>, <code>false</code></td><td>Логические значения</td></tr>
+          </tbody></table>
+          <h3>3.3 Переменные и присваивание</h3>
+          <pre>x = 10
+name = "Alex"
+ok = true</pre>
+          <h3>3.4 Операторы</h3>
+          <table><thead><tr><th>Категория</th><th>Операторы</th><th>Пример</th></tr></thead><tbody>
+            <tr><td>Арифметика</td><td><code>+ - * /</code></td><td><code>a + b</code>, <code>a * 2</code></td></tr>
+            <tr><td>Сравнение</td><td><code>== != &lt; &gt; &lt;= &gt;=</code></td><td><code>x &gt; 0</code></td></tr>
+            <tr><td>Логика</td><td><code>and</code>, <code>or</code>, <code>not</code></td><td><code>x &gt; 0 and not done</code></td></tr>
+            <tr><td>Присваивание</td><td><code>=</code></td><td><code>x = 5</code></td></tr>
+          </tbody></table>
+          <div class="note"><strong>Примечание:</strong> <code>/</code> выполняет обычное деление (результат может быть дробным).</div>
+          <h3>3.5 Вызов функций</h3>
+          <p>В SPL функции вызываются через фигурные скобки:</p>
+          <pre>print{"Hello"}
+print{42}</pre>
+          <h3>3.6 Условия (if / else)</h3>
+          <pre>if (x &gt; 0)
+  print{"positive"}
+else
+  print{"zero or negative"}
+end</pre>
+          <h3>3.7 Цикл (while)</h3>
+          <pre>i = 0
+while (i &lt; 3)
+  print{i}
+  i = i + 1
+end</pre>
+          <h3>3.8 Завершение программы</h3>
+          <pre>Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>4. Встроенные функции и команды</h2>
+          <table><thead><tr><th>Имя</th><th>Синтаксис</th><th>Описание</th><th>Пример</th></tr></thead><tbody>
+            <tr><td><code>print</code></td><td><code>print{value}</code></td><td>Выводит значение в консоль</td><td><code>print{"Hello"}</code></td></tr>
+            <tr><td><code>input</code></td><td><code>input{"Prompt: "}</code></td><td>Читает строку из консоли</td><td><code>name = input{"Name: "}</code></td></tr>
+            <tr><td><code>Give</code></td><td><code>Give(Code: 0)</code></td><td>Завершает программу с кодом возврата</td><td><code>Give(Code: 0)</code></td></tr>
+          </tbody></table>
+          <p class="muted">Функции <code>print</code> и <code>input</code> экспортируются библиотекой <code>iostring</code>.</p>
+        </section>
+        <section class="card">
+          <h2>5. Библиотеки (.spplib)</h2>
+          <p>Библиотеки лежат в папке <code class="inline">libs/</code> и имеют расширение <code class="inline">.spplib</code>. Один файл содержит метаданные (описание) и экспорт/реализацию функций.</p>
+          <h3>5.1 Формат библиотеки</h3>
+          <pre>@lib name="iostring"
+@lib version="1.0"
+@lib description="Базовые функции ввода/вывода для SPL"
+
+[exports]
+print = builtin.print
+input = builtin.input
+
+[python]
+# Опционально: Python-функции библиотеки
+# def my_func(...): ...</pre>
+          <h3>5.2 Как это работает</h3>
+          <ul>
+            <li><code class="inline">@lib ...</code> — метаданные библиотеки.</li>
+            <li><code class="inline">[exports]</code> — имена, доступные в SPL.</li>
+            <li><code class="inline">builtin.*</code> — привязка к встроенной функции runtime.</li>
+            <li><code class="inline">python.*</code> — привязка к функции из секции <code class="inline">[python]</code>.</li>
+            <li><code class="inline">!add(Lib "iostring")</code> загружает <code class="inline">libs/iostring.spplib</code>.</li>
+          </ul>
+          <h3>5.3 Пример пользовательской библиотеки</h3>
+          <pre>@lib name="math"
+@lib version="1.0"
+@lib description="Простые математические функции для SPL"
+
+[exports]
+abs = python.abs_val
+pow = python.pow_val
+
+[python]
+def abs_val(x):
+    return abs(x)
+
+def pow_val(a, b):
+    return a ** b</pre>
+        </section>
+        <section class="card">
+          <h2>6. Примеры программ</h2>
+          <h3>Hello World</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  print{"Hello World!"}
+  Give(Code: 0)</pre>
+          <h3>Условия и bool</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  x = 7
+  is_big = x &gt; 5
+  if (is_big)
+    print{"x is big"}
+  else
+    print{"x is small"}
+  end
+  Give(Code: 0)</pre>
+          <h3>Цикл и арифметика</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  i = 1
+  sum = 0
+  while (i &lt;= 5)
+    sum = sum + i
+    i = i + 1
+  end
+  print{"Sum 1..5 ="}
+  print{sum}
+  Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>7. Ошибки и диагностика</h2>
+          <table><thead><tr><th>Тип ошибки</th><th>Пример причины</th></tr></thead><tbody>
+            <tr><td>Syntax error</td><td>Пропущена кавычка/скобка, неизвестный символ</td></tr>
+            <tr><td>Name error</td><td>Неизвестная переменная или функция</td></tr>
+            <tr><td>Type error</td><td>Неверный тип аргумента (например, не число в арифметике)</td></tr>
+            <tr><td>Runtime error</td><td>Деление на ноль, библиотека не найдена, ошибка вызова</td></tr>
+          </tbody></table>
+        </section>
+        <section class="card">
+          <h2>8. Функции (function)</h2>
+          <p>Функции объявляются после <code class="inline">registry(Main)</code> и доступны в программе.</p>
+          <pre>function(Name: say; input type: string = variable)
+  print{variable}
+  give(Func: end)</pre>
+          <ul>
+            <li><code class="inline">Name:</code> — имя функции.</li>
+            <li><code class="inline">input type:</code> — тип параметра (<code>string</code>, <code>integer</code>, <code>bool</code>, <code>any</code>).</li>
+            <li><code class="inline">= variable</code> — имя параметра.</li>
+            <li><code class="inline">give(Func: end)</code> — завершение функции (без выхода из программы).</li>
+          </ul>
+          <h3>Вызов функции</h3>
+          <p>Вызов: <code class="inline">func(name: ИМЯ; variable: значение)</code> — <code class="inline">name</code> задаёт функцию, <code class="inline">variable</code> передаёт ей значение параметра. Допустимо и <code class="inline">func{name: ИМЯ; variable: значение}</code>.</p>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  func(name: say; variable: "Hello from function!")
+  Give(Code: 0)
+
+function(Name: say; input type: string = variable)
+  print{variable}
+  give(Func: end)</pre>
+        </section>
+        <section class="card">
+          <h2>9. Коды завершения Give(Code: N)</h2>
+          <p>Код, переданный в <code class="inline">Give(Code: N)</code>, отображается в компиляторе и в скомпилированном <code>.exe</code> как сообщение об ошибке/завершении.</p>
+          <table><thead><tr><th>Код</th><th>Значение</th></tr></thead><tbody>
+            <tr><td><code>0</code></td><td>Успешное завершение</td></tr>
+            <tr><td><code>1</code></td><td>Общая ошибка</td></tr>
+            <tr><td><code>2</code></td><td>Ошибка ввода/файла</td></tr>
+            <tr><td><code>3</code></td><td>Ошибка компиляции (синтаксис)</td></tr>
+            <tr><td><code>4</code></td><td>Ошибка выполнения (runtime)</td></tr>
+            <tr><td><code>5</code></td><td>Ошибка имени</td></tr>
+            <tr><td><code>6</code></td><td>Ошибка типа</td></tr>
+            <tr><td><code>7</code></td><td>Ошибка библиотеки</td></tr>
+            <tr><td><code>8</code></td><td>Ошибка деления на ноль</td></tr>
+            <tr><td><code>9</code></td><td>Превышен лимит цикла</td></tr>
+            <tr><td><code>10</code> и другие</td><td>Неизвестный код завершения</td></tr>
+          </tbody></table>
+        </section>
+        <section class="card">
+          <h2>10. Библиотеки (libs/)</h2>
+          <p>Библиотеки расширяют язык: подключаются строкой <code class="inline">!add(Lib "имя")</code> в начале файла. Можно подключить сколько угодно библиотек сразу. Файлы лежат в папке <code class="inline">libs/</code> с расширением <code class="inline">.spplib</code>.</p>
+          <table><thead><tr><th>Библиотека</th><th>Зачем нужна</th><th>Функции</th></tr></thead><tbody>
+            <tr><td><code class="inline">iostring</code></td><td>Ввод и вывод текста</td><td><code>print, input</code></td></tr>
+            <tr><td><code class="inline">math</code></td><td>Математика</td><td><code>abs, pow, max, min</code></td></tr>
+            <tr><td><code class="inline">time</code></td><td>Запрос времени и даты, пауза</td><td><code>now_time, now_date, timestamp, sleep, year, month, day, hour, minute, second, weekday, format_now</code></td></tr>
+            <tr><td><code class="inline">random</code></td><td>Случайные числа и выбор</td><td><code>random_int, random_float, random_bool, choice, shuffle, sample_list</code></td></tr>
+            <tr><td><code class="inline">string</code></td><td>Операции со строками</td><td><code>upper, lower, strip, replace, contains, starts_with, ends_with, length, split, reverse, join_text</code></td></tr>
+            <tr><td><code class="inline">list</code></td><td>Работа со списками</td><td><code>make_list, size, first, last, push, pop, contains_item, sort_list, join_list</code></td></tr>
+            <tr><td><code class="inline">convert</code></td><td>Преобразование типов</td><td><code>to_int, to_float, to_str, to_bool, is_number, round_num, abs_num</code></td></tr>
+            <tr><td><code class="inline">file</code></td><td>Чтение и запись файлов</td><td><code>read_file, write_file, append_file, file_exists, delete_file</code></td></tr>
+            <tr><td><code class="inline">system</code></td><td>Информация о системе</td><td><code>os_name, cwd, list_dir, env_get, clear_screen, is_windows</code></td></tr>
+            <tr><td><code class="inline">json</code></td><td>Работа с JSON</td><td><code>to_json, parse_json, json_pretty</code></td></tr>
+                      <tr><td><code class="inline">geometry</code></td><td>Геометрия и числа</td><td><code>circle_area, circle_perimeter, rect_area, triangle_area, sqrt, factorial, gcd, lcm, is_prime</code></td></tr>
+            <tr><td><code class="inline">stats</code></td><td>Статистика по данным</td><td><code>mean, median, mode, sum_val, min_val, max_val, variance, std_dev, percent, count</code></td></tr>
+            <tr><td><code class="inline">crypto</code></td><td>Хеши и кодирование</td><td><code>md5, sha256, base64_encode, base64_decode, rot13, uuid_new</code></td></tr>
+            <tr><td><code class="inline">text_art</code></td><td>Оформление вывода</td><td><code>color, bold, banner, repeat_text, center_text, rule, rainbow</code></td></tr>
+            <tr><td><code class="inline">csv</code></td><td>CSV-таблицы</td><td><code>csv_parse, csv_format, csv_read, csv_save, csv_column, csv_row_count</code></td></tr>
+            <tr><td><code class="inline">log</code></td><td>Логи с временем</td><td><code>log_info, log_warn, log_error, log_debug, log_to_file, log_history</code></td></tr>
+            <tr><td><code class="inline">cli</code></td><td>Консольное меню и прогресс</td><td><code>cli_pause, cli_confirm, cli_menu, cli_progress, cli_title, cli_clear</code></td></tr>
+            <tr><td><code class="inline">units</code></td><td>Перевод единиц</td><td><code>km_to_mi, mi_to_km, c_to_f, f_to_c, kg_to_lb, m_to_ft, sec_to_hms</code></td></tr>
+            <tr><td><code class="inline">regex</code></td><td>Регулярные выражения и проверки</td><td><code>re_match, re_search, re_findall, re_sub, is_email, is_digits, is_alpha</code></td></tr>
+            <tr><td><code class="inline">timer</code></td><td>Секундомер</td><td><code>timer_start, timer_elapsed, timer_stop, timer_format</code></td></tr>
+          </tbody></table>
+          <h3>Как создать собственную библиотеку</h3>
+          <p>Вы можете создать свою библиотеку SPL, написав файл с расширением <code class="inline">.spplib</code> в папке <code class="inline">libs/</code>. Библиотека состоит из трех частей:</p>
+          <ol>
+            <li><strong>Метаданные (@lib)</strong> — строка <code class="inline">@lib name=\"имя\"\</code> задает имя библиотеки, а <code class="inline">@lib version=\"версия\"\</code> и <code class="inline">@lib description=\"описание\"\</code> — дополнительные сведения.</li>
+            <li><strong>[exports]</strong> — таблица сопоставления имен функций SPL с функциями Python. Формат: <code class="inline">имя_функции = python.имя_функции</code>. Через <code class="inline">!add(Lib \"имя\")</code> подключаются функции из этой секции.</li>
+            <li><strong>[python]</strong> — необязательная секция с реализацией функций на Python. Функции здесь定义ваются нормально и связываются с экспортами через <code class="inline">python.имя</code>.</li>
+          </ol>
+          <p>Пример минимальной библиотеки <code>mylib.spplib</code>:</p>
+          <pre>@lib name=\"mylib\"
+@lib version=\"1.0\"
+@lib description=\"Моя первая библиотека\"
+
+[exports]
+my_func = python.my_func
+
+[python]
+def my_func(x):
+    return f\"Привет, {x}!\"</pre>
+          <p>После этого в программе можно написать <code class="inline">!add(Lib \"mylib\")</code> и использовать <code class="inline">print{my_func(\"World\")}</code>.</p>
+          <h3>Примеры библиотек</h3>
+          <p>В папке <code class="inline">libs/</code> уже находятся готовые библиотеки: <code class="inline">iostring</code>, <code class="inline">math</code>, <code class="inline">time</code> и другие (всего 20 штук). Каждая из них имеет аналогичную структуру с метаданными, экспортами и реализацией на Python.</p>
+</section>
+          <h3>Пример: запрос времени, строки и случайное число</h3>
+          <pre>!add(Lib "iostring")
+!add(Lib "time")
+!add(Lib "string")
+!add(Lib "random")
+registry(Main)
+  print{"Date:"}
+  print{now_date()}
+  print{"Time:"}
+  print{now_time()}
+  print{upper("hello spl")}
+  print{random_int(1, 10)}
+  Give(Code: 0)</pre>
+          <h3>Пример: геометрия, статистика, хеш и перевод единиц</h3>
+          <pre>!add(Lib "iostring")
+!add(Lib "list")
+!add(Lib "geometry")
+!add(Lib "stats")
+!add(Lib "crypto")
+!add(Lib "units")
+registry(Main)
+  print{"Circle area r=3:"}
+  print{circle_area(3)}
+  print{"Is 17 prime:"}
+  print{is_prime(17)}
+  print{"Mean:"}
+  print{mean(make_list(2, 4, 6, 8))}
+  print{"100 C in F:"}
+  print{c_to_f(100)}
+  print{"SHA256:"}
+  print{sha256("hello")}
+  Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>11. Файл конфигурации (spl.config)</h2>
+          <p>В корне проекта лежит <code class="inline">spl.config</code>. В нём задаются параметры компилятора (<code class="inline">spl.py</code>) и собранного <code class="inline">.exe</code>. Формат: <code class="inline">ключ=значение // комментарий</code>, комментарии также можно начинать с <code class="inline">#</code>.</p>
+          <pre>// Конфигурация SPL / SPL configuration
+lang=en // your language en or ru / ваш язык en или ru
+build_exe=true
+run_program=true
+clear_on_enter=true
+show_exit_code=true
+exe_pause=true
+exe_name=auto
+exe_output=dist
+exe_onefile=true
+libs_dir=libs
+loop_limit=1000000</pre>
+          <table><thead><tr><th>Параметр</th><th>Значение</th></tr></thead><tbody>
+            <tr><td><code class="inline">lang</code></td><td>en или ru — язык сообщений компилятора и .exe</td></tr>
+            <tr><td><code class="inline">build_exe</code></td><td>true/false — собирать .exe перед запуском</td></tr>
+            <tr><td><code class="inline">run_program</code></td><td>true/false — запускать программу после сборки</td></tr>
+            <tr><td><code class="inline">clear_on_enter</code></td><td>true/false — очищать терминал по Enter</td></tr>
+            <tr><td><code class="inline">show_exit_code</code></td><td>true/false — показывать описание Give(Code: N)</td></tr>
+            <tr><td><code class="inline">exe_pause</code></td><td>true/false — ждать Enter перед закрытием .exe</td></tr>
+            <tr><td><code class="inline">exe_name</code></td><td>auto или имя — имя выходного .exe</td></tr>
+            <tr><td><code class="inline">exe_output</code></td><td>папка для .exe (по умолчанию dist)</td></tr>
+            <tr><td><code class="inline">exe_onefile</code></td><td>true/false — один файл .exe</td></tr>
+            <tr><td><code class="inline">libs_dir</code></td><td>папка с библиотеками .spplib</td></tr>
+            <tr><td><code class="inline">loop_limit</code></td><td>максимум итераций цикла while</td></tr>
+          </tbody></table>
+        </section>
+        <section class="card">
+          <h2>12. Независимый .exe</h2>
+          <p>Собранный <code class="inline">.exe</code> — полностью самостоятельный файл. Внутри него хранятся код программы, все подключённые библиотеки и настройки из <code class="inline">spl.config</code> (язык, пауза, лимиты).</p>
+          <ul>
+            <li>Не требует <code class="inline">spl.py</code>, папки <code class="inline">libs/</code> или <code class="inline">spl.config</code> рядом.</li>
+            <li>Его можно скопировать на флешку, перенести в другую папку или компьютер и запустить одни.</li>
+            <li>Перед закрытием ждёт нажатия Enter (управляется параметром <code class="inline">exe_pause</code>).</li>
+            <li>Сообщения об ошибках и кодах <code class="inline">Give(Code: N)</code> используют язык из <code class="inline">lang</code>.</li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- ENGLISH -->
+    <div class="lang" data-lang="en">
+      <div class="grid">
+        <section class="card">
+          <h2>1. What is SPL</h2>
+          <p><strong>SPL</strong> is a small interpreted language with simple syntax. Source code is written in <code class="inline">.spplc</code> files and run via the Python script <code class="inline">spl.py</code>.</p>
+          <p>It supports basic constructs: variables, types <code class="inline">integer</code>, <code class="inline">string</code>, <code class="inline">bool</code>, <code class="inline">if/else</code>, <code class="inline">while</code>, arithmetic, and library imports.</p>
+        </section>
+        <section class="card">
+          <h2>2. Quick Start</h2>
+          <h3>Run</h3>
+          <pre>python spl.py</pre>
+          <p>The program will ask for a file name:</p>
+          <pre>Введите имя файла SPL (.spplc): hello</pre>
+          <p>You can enter a name with or without extension (<code class="inline">hello.spplc</code> or <code class="inline">hello</code>). Paths like <code class="inline">examples/hello</code> also work.</p>
+          <h3>Minimal example</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  print{"Hello World!"}
+  Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>3. Language Syntax</h2>
+          <h3>3.1 Program structure</h3>
+          <ul>
+            <li><code class="inline">!add(Lib "name")</code> — imports a library from the <code class="inline">libs/</code> folder.</li>
+            <li><code class="inline">registry(Main)</code> — program entry point.</li>
+            <li>Code blocks use indentation (2 spaces recommended).</li>
+            <li><code class="inline">if</code> and <code class="inline">while</code> blocks end with <code class="inline">end</code>.</li>
+            <li>Comments start with <code class="inline">#</code>.</li>
+          </ul>
+          <h3>3.2 Data types</h3>
+          <table><thead><tr><th>Type</th><th>Example</th><th>Description</th></tr></thead><tbody>
+            <tr><td><code>integer</code></td><td><code>0</code>, <code>42</code>, <code>-7</code></td><td>Integer numbers</td></tr>
+            <tr><td><code>string</code></td><td><code>"Hello"</code></td><td>Double-quoted strings</td></tr>
+            <tr><td><code>bool</code></td><td><code>true</code>, <code>false</code></td><td>Boolean values</td></tr>
+          </tbody></table>
+          <h3>3.3 Variables and assignment</h3>
+          <pre>x = 10
+name = "Alex"
+ok = true</pre>
+          <h3>3.4 Operators</h3>
+          <table><thead><tr><th>Category</th><th>Operators</th><th>Example</th></tr></thead><tbody>
+            <tr><td>Arithmetic</td><td><code>+ - * /</code></td><td><code>a + b</code>, <code>a * 2</code></td></tr>
+            <tr><td>Comparison</td><td><code>== != &lt; &gt; &lt;= &gt;=</code></td><td><code>x &gt; 0</code></td></tr>
+            <tr><td>Logic</td><td><code>and</code>, <code>or</code>, <code>not</code></td><td><code>x &gt; 0 and not done</code></td></tr>
+            <tr><td>Assignment</td><td><code>=</code></td><td><code>x = 5</code></td></tr>
+          </tbody></table>
+          <div class="note"><strong>Note:</strong> <code>/</code> performs normal division (the result may be fractional).</div>
+          <h3>3.5 Function calls</h3>
+          <p>In SPL, functions are called with curly braces:</p>
+          <pre>print{"Hello"}
+print{42}</pre>
+          <h3>3.6 Conditions (if / else)</h3>
+          <pre>if (x &gt; 0)
+  print{"positive"}
+else
+  print{"zero or negative"}
+end</pre>
+          <h3>3.7 Loop (while)</h3>
+          <pre>i = 0
+while (i &lt; 3)
+  print{i}
+  i = i + 1
+end</pre>
+          <h3>3.8 Program exit</h3>
+          <pre>Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>4. Built-in Functions and Commands</h2>
+          <table><thead><tr><th>Name</th><th>Syntax</th><th>Description</th><th>Example</th></tr></thead><tbody>
+            <tr><td><code>print</code></td><td><code>print{value}</code></td><td>Prints a value to the console</td><td><code>print{"Hello"}</code></td></tr>
+            <tr><td><code>input</code></td><td><code>input{"Prompt: "}</code></td><td>Reads a line from console input</td><td><code>name = input{"Name: "}</code></td></tr>
+            <tr><td><code>Give</code></td><td><code>Give(Code: 0)</code></td><td>Exits the program with a return code</td><td><code>Give(Code: 0)</code></td></tr>
+          </tbody></table>
+          <p class="muted"><code>print</code> and <code>input</code> are exported by the <code>iostring</code> library.</p>
+        </section>
+        <section class="card">
+          <h2>5. Libraries (.spplib)</h2>
+          <p>Libraries are stored in the <code class="inline">libs/</code> folder with the <code class="inline">.spplib</code> extension. A single file contains metadata (description) and function exports/implementation.</p>
+          <h3>5.1 Library format</h3>
+          <pre>@lib name="iostring"
+@lib version="1.0"
+@lib description="Basic I/O functions for SPL"
+
+[exports]
+print = builtin.print
+input = builtin.input
+
+[python]
+# Optional: Python functions for the library
+# def my_func(...): ...</pre>
+          <h3>5.2 How it works</h3>
+          <ul>
+            <li><code class="inline">@lib ...</code> — library metadata.</li>
+            <li><code class="inline">[exports]</code> — names exposed to SPL.</li>
+            <li><code class="inline">builtin.*</code> — binds to a runtime built-in function.</li>
+            <li><code class="inline">python.*</code> — binds to a function from the <code class="inline">[python]</code> section.</li>
+            <li><code class="inline">!add(Lib "iostring")</code> loads <code class="inline">libs/iostring.spplib</code>.</li>
+          </ul>
+          <h3>5.3 Custom library example</h3>
+          <pre>@lib name="math"
+@lib version="1.0"
+@lib description="Simple math functions for SPL"
+
+[exports]
+abs = python.abs_val
+pow = python.pow_val
+
+[python]
+def abs_val(x):
+    return abs(x)
+
+def pow_val(a, b):
+    return a ** b</pre>
+        </section>
+        <section class="card">
+          <h2>6. Program Examples</h2>
+          <h3>Hello World</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  print{"Hello World!"}
+  Give(Code: 0)</pre>
+          <h3>Conditions and bool</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  x = 7
+  is_big = x &gt; 5
+  if (is_big)
+    print{"x is big"}
+  else
+    print{"x is small"}
+  end
+  Give(Code: 0)</pre>
+          <h3>Loop and arithmetic</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  i = 1
+  sum = 0
+  while (i &lt;= 5)
+    sum = sum + i
+    i = i + 1
+  end
+  print{"Sum 1..5 ="}
+  print{sum}
+  Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>7. Errors and Diagnostics</h2>
+          <table><thead><tr><th>Error type</th><th>Common cause</th></tr></thead><tbody>
+            <tr><td>Syntax error</td><td>Missing quote/bracket, unknown character</td></tr>
+            <tr><td>Name error</td><td>Unknown variable or function</td></tr>
+            <tr><td>Type error</td><td>Wrong argument type (e.g., non-number in arithmetic)</td></tr>
+            <tr><td>Runtime error</td><td>Division by zero, missing library, call failure</td></tr>
+          </tbody></table>
+        </section>
+        <section class="card">
+          <h2>8. Functions (function)</h2>
+          <p>Functions are declared after <code class="inline">registry(Main)</code> and can be called from the program.</p>
+          <pre>function(Name: say; input type: string = variable)
+  print{variable}
+  give(Func: end)</pre>
+          <ul>
+            <li><code class="inline">Name:</code> — function name.</li>
+            <li><code class="inline">input type:</code> — parameter type (<code>string</code>, <code>integer</code>, <code>bool</code>, <code>any</code>).</li>
+            <li><code class="inline">= variable</code> — parameter name.</li>
+            <li><code class="inline">give(Func: end)</code> — ends the function (does not exit the whole program).</li>
+          </ul>
+          <h3>Calling a function</h3>
+          <p>Call: <code class="inline">func(name: NAME; variable: value)</code> — <code class="inline">name</code> selects the function, <code class="inline">variable</code> passes its argument. <code class="inline">func{name: NAME; variable: value}</code> also works.</p>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  func(name: say; variable: "Hello from function!")
+  Give(Code: 0)
+
+function(Name: say; input type: string = variable)
+  print{variable}
+  give(Func: end)</pre>
+        </section>
+        <section class="card">
+          <h2>9. Exit Codes Give(Code: N)</h2>
+          <p>The code passed to <code class="inline">Give(Code: N)</code> is shown in the compiler and in the built <code>.exe</code> as a completion/error message.</p>
+          <table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody>
+            <tr><td><code>0</code></td><td>Success</td></tr>
+            <tr><td><code>1</code></td><td>General error</td></tr>
+            <tr><td><code>2</code></td><td>Input/file error</td></tr>
+            <tr><td><code>3</code></td><td>Compilation (syntax) error</td></tr>
+            <tr><td><code>4</code></td><td>Runtime error</td></tr>
+            <tr><td><code>5</code></td><td>Name error</td></tr>
+            <tr><td><code>6</code></td><td>Type error</td></tr>
+            <tr><td><code>7</code></td><td>Library error</td></tr>
+            <tr><td><code>8</code></td><td>Division by zero</td></tr>
+            <tr><td><code>9</code></td><td>Loop limit exceeded</td></tr>
+            <tr><td><code>10</code> and others</td><td>Unknown exit code</td></tr>
+          </tbody></table>
+        </section>
+        <section class="card">
+          <h2>10. Libraries (libs/)</h2>
+          <p>Libraries extend the language: include one with <code class="inline">!add(Lib "name")</code> at the top of a file. You can include as many as you need. Library files live in <code class="inline">libs/</code> with the <code class="inline">.spplib</code> extension.</p>
+          <table><thead><tr><th>Library</th><th>Purpose</th><th>Functions</th></tr></thead><tbody>
+            <tr><td><code class="inline">iostring</code></td><td>Text input and output</td><td><code>print, input</code></td></tr>
+            <tr><td><code class="inline">math</code></td><td>Basic math</td><td><code>abs, pow, max, min</code></td></tr>
+            <tr><td><code class="inline">time</code></td><td>Date/time queries and pause</td><td><code>now_time, now_date, timestamp, sleep, year, month, day, hour, minute, second, weekday, format_now</code></td></tr>
+            <tr><td><code class="inline">random</code></td><td>Random numbers and choices</td><td><code>random_int, random_float, random_bool, choice, shuffle, sample_list</code></td></tr>
+            <tr><td><code class="inline">string</code></td><td>String operations</td><td><code>upper, lower, strip, replace, contains, starts_with, ends_with, length, split, reverse, join_text</code></td></tr>
+            <tr><td><code class="inline">list</code></td><td>List helpers</td><td><code>make_list, size, first, last, push, pop, contains_item, sort_list, join_list</code></td></tr>
+            <tr><td><code class="inline">convert</code></td><td>Type conversion</td><td><code>to_int, to_float, to_str, to_bool, is_number, round_num, abs_num</code></td></tr>
+            <tr><td><code class="inline">file</code></td><td>Reading and writing files</td><td><code>read_file, write_file, append_file, file_exists, delete_file</code></td></tr>
+            <tr><td><code class="inline">system</code></td><td>System information</td><td><code>os_name, cwd, list_dir, env_get, clear_screen, is_windows</code></td></tr>
+            <tr><td><code class="inline">json</code></td><td>JSON tools</td><td><code>to_json, parse_json, json_pretty</code></td></tr>
+                      <tr><td><code class="inline">geometry</code></td><td>Geometry and number theory</td><td><code>circle_area, circle_perimeter, rect_area, triangle_area, sqrt, factorial, gcd, lcm, is_prime</code></td></tr>
+            <tr><td><code class="inline">stats</code></td><td>Data statistics</td><td><code>mean, median, mode, sum_val, min_val, max_val, variance, std_dev, percent, count</code></td></tr>
+            <tr><td><code class="inline">crypto</code></td><td>Hashes and encoding</td><td><code>md5, sha256, base64_encode, base64_decode, rot13, uuid_new</code></td></tr>
+            <tr><td><code class="inline">text_art</code></td><td>Console text styling</td><td><code>color, bold, banner, repeat_text, center_text, rule, rainbow</code></td></tr>
+            <tr><td><code class="inline">csv</code></td><td>CSV tables</td><td><code>csv_parse, csv_format, csv_read, csv_save, csv_column, csv_row_count</code></td></tr>
+            <tr><td><code class="inline">log</code></td><td>Timestamped logging</td><td><code>log_info, log_warn, log_error, log_debug, log_to_file, log_history</code></td></tr>
+            <tr><td><code class="inline">cli</code></td><td>Console menus and progress</td><td><code>cli_pause, cli_confirm, cli_menu, cli_progress, cli_title, cli_clear</code></td></tr>
+            <tr><td><code class="inline">units</code></td><td>Unit conversion</td><td><code>km_to_mi, mi_to_km, c_to_f, f_to_c, kg_to_lb, m_to_ft, sec_to_hms</code></td></tr>
+            <tr><td><code class="inline">regex</code></td><td>Regex and validation</td><td><code>re_match, re_search, re_findall, re_sub, is_email, is_digits, is_alpha</code></td></tr>
+            <tr><td><code class="inline">timer</code></td><td>Stopwatch</td><td><code>timer_start, timer_elapsed, timer_stop, timer_format</code></td></tr>
+          </tbody></table>
+          <h3>How to create your own library</h3>
+          <p>You can create your own SPL library by writing a file with <code class="inline">.spplib</code> extension in the <code class="inline">libs/</code> folder. A library consists of three parts:</p>
+          <ol>
+            <li><strong>Metadata (@lib)</strong> — the line <code class="inline">@lib name="name"</code> sets the library name, and <code class="inline">@lib version="version"</code> and <code class="inline">@lib description="description"</code> — additional information.</li>
+            <li><strong>[exports]</strong> — a table mapping SPL function names to Python functions. Format: <code class="inline">function_name = python.function_name</code>. Functions are included via <code class="inline">!add(Lib "name")</code>.</li>
+            <li><strong>[python]</strong> — optional section with Python function implementations. Functions are defined normally and linked to exports via <code class="python.function_name"</code>.</li>
+          </ol>
+          <p>Example of a minimal library <code>mylib.spplib</code>:</p>
+          <pre>@lib name="mylib"
+@lib version="1.0"
+@lib description="My first library"
+
+[exports]
+my_func = python.my_func
+
+[python]
+def my_func(x):
+    return f"Hello, {x}!"</pre>
+          <p>After this, you can write <code class="inline">!add(Lib "mylib")</code> in a program and use <code class="inline">print{my_func("World")}</code>.</p>
+          <p>The <code class="inline">libs/</code> folder already contains ready-made libraries: <code class="inline">iostring</code>, <code class="inline">math</code>, <code class="inline">time</code> and others (20 total in each language). Each has a similar structure with metadata, exports, and Python implementation.</p>
+          </section>
+          <h3>Example: time query, strings, and a random number</h3>
+          <pre>!add(Lib "iostring")
+!add(Lib "time")
+!add(Lib "string")
+!add(Lib "random")
+registry(Main)
+  print{"Date:"}
+  print{now_date()}
+  print{"Time:"}
+  print{now_time()}
+  print{upper("hello spl")}
+  print{random_int(1, 10)}
+  Give(Code: 0)</pre>
+          <h3>Example: geometry, statistics, hash, and unit conversion</h3>
+          <pre>!add(Lib "iostring")
+!add(Lib "list")
+!add(Lib "geometry")
+!add(Lib "stats")
+!add(Lib "crypto")
+!add(Lib "units")
+registry(Main)
+  print{"Circle area r=3:"}
+  print{circle_area(3)}
+  print{"Is 17 prime:"}
+  print{is_prime(17)}
+  print{"Mean:"}
+  print{mean(make_list(2, 4, 6, 8))}
+  print{"100 C in F:"}
+  print{c_to_f(100)}
+  print{"SHA256:"}
+  print{sha256("hello")}
+  Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>11. Configuration file (spl.config)</h2>
+          <p>The project root contains <code class="inline">spl.config</code>. It defines parameters for the compiler (<code class="inline">spl.py</code>) and the built <code class="inline">.exe</code>. Format: <code class="inline">key=value // comment</code>; lines can also start with <code class="inline">#</code>.</p>
+          <pre>// Конфигурация SPL / SPL configuration
+lang=en // your language en or ru / ваш язык en или ru
+build_exe=true
+run_program=true
+clear_on_enter=true
+show_exit_code=true
+exe_pause=true
+exe_name=auto
+exe_output=dist
+exe_onefile=true
+libs_dir=libs
+loop_limit=1000000</pre>
+          <table><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody>
+            <tr><td><code class="inline">lang</code></td><td>en or ru — language of compiler and .exe messages</td></tr>
+            <tr><td><code class="inline">build_exe</code></td><td>true/false — build .exe before running</td></tr>
+            <tr><td><code class="inline">run_program</code></td><td>true/false — run the program after building</td></tr>
+            <tr><td><code class="inline">clear_on_enter</code></td><td>true/false — clear the terminal on Enter</td></tr>
+            <tr><td><code class="inline">show_exit_code</code></td><td>true/false — show Give(Code: N) message</td></tr>
+            <tr><td><code class="inline">exe_pause</code></td><td>true/false — wait for Enter before closing .exe</td></tr>
+            <tr><td><code class="inline">exe_name</code></td><td>auto or custom name for the output .exe</td></tr>
+            <tr><td><code class="inline">exe_output</code></td><td>folder for .exe (default dist)</td></tr>
+            <tr><td><code class="inline">exe_onefile</code></td><td>true/false — single-file .exe</td></tr>
+            <tr><td><code class="inline">libs_dir</code></td><td>folder with .spplib libraries</td></tr>
+            <tr><td><code class="inline">loop_limit</code></td><td>maximum while loop iterations</td></tr>
+          </tbody></table>
+        </section>
+        <section class="card">
+          <h2>12. Standalone .exe</h2>
+          <p>The built <code class="inline">.exe</code> is a fully self-contained file. It stores the program source, all library sources, and the settings from <code class="inline">spl.config</code> (language, pause, limits) inside itself.</p>
+          <ul>
+            <li>Does not need <code class="inline">spl.py</code>, the <code class="inline">libs/</code> folder, or <code class="inline">spl.config</code> next to it.</li>
+            <li>Copy it to a USB flash drive, move it to another folder or PC, and run it alone.</li>
+            <li>Waits for Enter before closing (controlled by <code class="inline">exe_pause</code>).</li>
+            <li>Error and <code class="inline">Give(Code: N)</code> messages use the language set by <code class="inline">lang</code>.</li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- CHINESE -->
+    <div class="lang" data-lang="zh">
+      <div class="grid">
+        <section class="card">
+          <h2>1. 什么是 SPL</h2>
+          <p><strong>SPL</strong> 是一种语法简单的小型解释型编程语言。源代码写在 <code class="inline">.spplc</code> 文件中，通过 Python 脚本 <code class="inline">spl.py</code> 运行。</p>
+          <p>支持基础功能：变量、<code class="inline">integer</code> / <code class="inline">string</code> / <code class="inline">bool</code> 类型、<code class="inline">if/else</code> 条件、<code class="inline">while</code> 循环、算术运算以及库导入。</p>
+        </section>
+        <section class="card">
+          <h2>2. 快速开始</h2>
+          <h3>运行</h3>
+          <pre>python spl.py</pre>
+          <p>程序启动后会要求输入文件名：</p>
+          <pre>Введите имя файла SPL (.spplc): hello</pre>
+          <p>可以输入带扩展名或不带扩展名的文件名（<code class="inline">hello.spplc</code> 或 <code class="inline">hello</code>）。也支持路径，如 <code class="inline">examples/hello</code>。</p>
+          <h3>最小示例</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  print{"Hello World!"}
+  Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>3. 语言语法</h2>
+          <h3>3.1 程序结构</h3>
+          <ul>
+            <li><code class="inline">!add(Lib "name")</code> — 从 <code class="inline">libs/</code> 文件夹导入库。</li>
+            <li><code class="inline">registry(Main)</code> — 程序入口。</li>
+            <li>代码块使用缩进（推荐 2 个空格）。</li>
+            <li><code class="inline">if</code> 和 <code class="inline">while</code> 代码块使用 <code class="inline">end</code> 结束。</li>
+            <li>注释以 <code class="inline">#</code> 开头。</li>
+          </ul>
+          <h3>3.2 数据类型</h3>
+          <table><thead><tr><th>类型</th><th>示例</th><th>说明</th></tr></thead><tbody>
+            <tr><td><code>integer</code></td><td><code>0</code>, <code>42</code>, <code>-7</code></td><td>整数</td></tr>
+            <tr><td><code>string</code></td><td><code>"Hello"</code></td><td>双引号字符串</td></tr>
+            <tr><td><code>bool</code></td><td><code>true</code>, <code>false</code></td><td>布尔值</td></tr>
+          </tbody></table>
+          <h3>3.3 变量与赋值</h3>
+          <pre>x = 10
+name = "Alex"
+ok = true</pre>
+          <h3>3.4 运算符</h3>
+          <table><thead><tr><th>类别</th><th>运算符</th><th>示例</th></tr></thead><tbody>
+            <tr><td>算术</td><td><code>+ - * /</code></td><td><code>a + b</code>, <code>a * 2</code></td></tr>
+            <tr><td>比较</td><td><code>== != &lt; &gt; &lt;= &gt;=</code></td><td><code>x &gt; 0</code></td></tr>
+            <tr><td>逻辑</td><td><code>and</code>, <code>or</code>, <code>not</code></td><td><code>x &gt; 0 and not done</code></td></tr>
+            <tr><td>赋值</td><td><code>=</code></td><td><code>x = 5</code></td></tr>
+          </tbody></table>
+          <div class="note"><strong>注意：</strong> <code>/</code> 执行普通除法（结果可能是小数）。</div>
+          <h3>3.5 函数调用</h3>
+          <p>SPL 使用花括号调用函数：</p>
+          <pre>print{"Hello"}
+print{42}</pre>
+          <h3>3.6 条件语句 (if / else)</h3>
+          <pre>if (x &gt; 0)
+  print{"positive"}
+else
+  print{"zero or negative"}
+end</pre>
+          <h3>3.7 循环 (while)</h3>
+          <pre>i = 0
+while (i &lt; 3)
+  print{i}
+  i = i + 1
+end</pre>
+          <h3>3.8 程序结束</h3>
+          <pre>Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>4. 内置函数与命令</h2>
+          <table><thead><tr><th>名称</th><th>语法</th><th>说明</th><th>示例</th></tr></thead><tbody>
+            <tr><td><code>print</code></td><td><code>print{value}</code></td><td>输出到控制台</td><td><code>print{"Hello"}</code></td></tr>
+            <tr><td><code>input</code></td><td><code>input{"Prompt: "}</code></td><td>从控制台读取一行输入</td><td><code>name = input{"Name: "}</code></td></tr>
+            <tr><td><code>Give</code></td><td><code>Give(Code: 0)</code></td><td>以返回码结束程序</td><td><code>Give(Code: 0)</code></td></tr>
+          </tbody></table>
+          <p class="muted"><code>print</code> 和 <code>input</code> 由 <code>iostring</code> 库导出。</p>
+        </section>
+        <section class="card">
+          <h2>5. 库 (.spplib)</h2>
+          <p>库存放在 <code class="inline">libs/</code> 文件夹中，扩展名为 <code class="inline">.spplib</code>。单个文件同时包含元数据（描述）和函数导出/实现。</p>
+          <h3>5.1 库格式</h3>
+          <pre>@lib name="iostring"
+@lib version="1.0"
+@lib description="SPL 的基础输入输出函数"
+
+[exports]
+print = builtin.print
+input = builtin.input
+
+[python]
+# 可选：库的 Python 函数
+# def my_func(...): ...</pre>
+          <h3>5.2 工作方式</h3>
+          <ul>
+            <li><code class="inline">@lib ...</code> — 库元数据。</li>
+            <li><code class="inline">[exports]</code> — 暴露给 SPL 的名称。</li>
+            <li><code class="inline">builtin.*</code> — 绑定到运行时内置函数。</li>
+            <li><code class="inline">python.*</code> — 绑定到 <code class="inline">[python]</code> 部分中的函数。</li>
+            <li><code class="inline">!add(Lib "iostring")</code> 加载 <code class="inline">libs/iostring.spplib</code>。</li>
+          </ul>
+          <h3>5.3 自定义库示例</h3>
+          <pre>@lib name="math"
+@lib version="1.0"
+@lib description="SPL 的简单数学函数"
+
+[exports]
+abs = python.abs_val
+pow = python.pow_val
+
+[python]
+def abs_val(x):
+    return abs(x)
+
+def pow_val(a, b):
+    return a ** b</pre>
+        </section>
+        <section class="card">
+          <h2>6. 程序示例</h2>
+          <h3>Hello World</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  print{"Hello World!"}
+  Give(Code: 0)</pre>
+          <h3>条件与布尔值</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  x = 7
+  is_big = x &gt; 5
+  if (is_big)
+    print{"x is big"}
+  else
+    print{"x is small"}
+  end
+  Give(Code: 0)</pre>
+          <h3>循环与算术</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  i = 1
+  sum = 0
+  while (i &lt;= 5)
+    sum = sum + i
+    i = i + 1
+  end
+  print{"Sum 1..5 ="}
+  print{sum}
+  Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>7. 错误与诊断</h2>
+          <table><thead><tr><th>错误类型</th><th>常见原因</th></tr></thead><tbody>
+            <tr><td>Syntax error</td><td>缺少引号/括号，未知字符</td></tr>
+            <tr><td>Name error</td><td>未知变量或函数</td></tr>
+            <tr><td>Type error</td><td>参数类型错误（例如算术中使用非数字）</td></tr>
+            <tr><td>Runtime error</td><td>除以零、库未找到、调用失败</td></tr>
+          </tbody></table>
+        </section>
+        <section class="card">
+          <h2>8. 函数 (function)</h2>
+          <p>函数在 <code class="inline">registry(Main)</code> 之后声明，并可在程序中调用。</p>
+          <pre>function(Name: say; input type: string = variable)
+  print{variable}
+  give(Func: end)</pre>
+          <ul>
+            <li><code class="inline">Name:</code> — 函数名。</li>
+            <li><code class="inline">input type:</code> — 参数类型（<code>string</code>、<code>integer</code>、<code>bool</code>、<code>any</code>）。</li>
+            <li><code class="inline">= variable</code> — 参数名。</li>
+            <li><code class="inline">give(Func: end)</code> — 结束函数（不会退出整个程序）。</li>
+          </ul>
+          <h3>调用函数</h3>
+          <p>调用方式：<code class="inline">func(name: 函数名; variable: 值)</code> — <code class="inline">name</code> 指定函数，<code class="inline">variable</code> 传入参数值。也支持 <code class="inline">func{name: 函数名; variable: 值}</code>。</p>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  func(name: say; variable: "Hello from function!")
+  Give(Code: 0)
+
+function(Name: say; input type: string = variable)
+  print{variable}
+  give(Func: end)</pre>
+        </section>
+        <section class="card">
+          <h2>9. 退出代码 Give(Code: N)</h2>
+          <p>传给 <code class="inline">Give(Code: N)</code> 的代码会在编译器和生成的 <code>.exe</code> 中显示为完成/错误消息。</p>
+          <table><thead><tr><th>代码</th><th>含义</th></tr></thead><tbody>
+            <tr><td><code>0</code></td><td>成功完成</td></tr>
+            <tr><td><code>1</code></td><td>一般错误</td></tr>
+            <tr><td><code>2</code></td><td>输入/文件错误</td></tr>
+            <tr><td><code>3</code></td><td>编译（语法）错误</td></tr>
+            <tr><td><code>4</code></td><td>运行时错误</td></tr>
+            <tr><td><code>5</code></td><td>名称错误</td></tr>
+            <tr><td><code>6</code></td><td>类型错误</td></tr>
+            <tr><td><code>7</code></td><td>库错误</td></tr>
+            <tr><td><code>8</code></td><td>除以零</td></tr>
+            <tr><td><code>9</code></td><td>循环次数超限</td></tr>
+            <tr><td><code>10</code> 及其他</td><td>未知退出代码</td></tr>
+          </tbody></table>
+        </section>
+        <section class="card">
+          <h2>10. 库（libs/）</h2>
+          <p>库用于扩展语言：在文件开头写 <code class="inline">!add(Lib "名称")</code> 即可引入，可以同时引入多个库。库文件位于 <code class="inline">libs/</code> 目录，扩展名为 <code class="inline">.spplib</code>。</p>
+          <table><thead><tr><th>库</th><th>用途</th><th>函数</th></tr></thead><tbody>
+            <tr><td><code class="inline">iostring</code></td><td>文本输入与输出</td><td><code>print, input</code></td></tr>
+            <tr><td><code class="inline">math</code></td><td>基础数学</td><td><code>abs, pow, max, min</code></td></tr>
+            <tr><td><code class="inline">time</code></td><td>查询日期时间、暂停</td><td><code>now_time, now_date, timestamp, sleep, year, month, day, hour, minute, second, weekday, format_now</code></td></tr>
+            <tr><td><code class="inline">random</code></td><td>随机数与随机选择</td><td><code>random_int, random_float, random_bool, choice, shuffle, sample_list</code></td></tr>
+            <tr><td><code class="inline">string</code></td><td>字符串处理</td><td><code>upper, lower, strip, replace, contains, starts_with, ends_with, length, split, reverse, join_text</code></td></tr>
+            <tr><td><code class="inline">list</code></td><td>列表工具</td><td><code>make_list, size, first, last, push, pop, contains_item, sort_list, join_list</code></td></tr>
+            <tr><td><code class="inline">convert</code></td><td>类型转换</td><td><code>to_int, to_float, to_str, to_bool, is_number, round_num, abs_num</code></td></tr>
+            <tr><td><code class="inline">file</code></td><td>文件读写</td><td><code>read_file, write_file, append_file, file_exists, delete_file</code></td></tr>
+            <tr><td><code class="inline">system</code></td><td>系统信息</td><td><code>os_name, cwd, list_dir, env_get, clear_screen, is_windows</code></td></tr>
+            <tr><td><code class="inline">json</code></td><td>JSON 处理</td><td><code>to_json, parse_json, json_pretty</code></td></tr>
+                      <tr><td><code class="inline">geometry</code></td><td>几何与数论</td><td><code>circle_area, circle_perimeter, rect_area, triangle_area, sqrt, factorial, gcd, lcm, is_prime</code></td></tr>
+            <tr><td><code class="inline">stats</code></td><td>数据统计分析</td><td><code>mean, median, mode, sum_val, min_val, max_val, variance, std_dev, percent, count</code></td></tr>
+            <tr><td><code class="inline">crypto</code></td><td>哈希与编码</td><td><code>md5, sha256, base64_encode, base64_decode, rot13, uuid_new</code></td></tr>
+            <tr><td><code class="inline">text_art</code></td><td>终端文本美化</td><td><code>color, bold, banner, repeat_text, center_text, rule, rainbow</code></td></tr>
+            <tr><td><code class="inline">csv</code></td><td>CSV 表格</td><td><code>csv_parse, csv_format, csv_read, csv_save, csv_column, csv_row_count</code></td></tr>
+            <tr><td><code class="inline">log</code></td><td>带时间的日志</td><td><code>log_info, log_warn, log_error, log_debug, log_to_file, log_history</code></td></tr>
+            <tr><td><code class="inline">cli</code></td><td>控制台菜单与进度</td><td><code>cli_pause, cli_confirm, cli_menu, cli_progress, cli_title, cli_clear</code></td></tr>
+            <tr><td><code class="inline">units</code></td><td>单位换算</td><td><code>km_to_mi, mi_to_km, c_to_f, f_to_c, kg_to_lb, m_to_ft, sec_to_hms</code></td></tr>
+            <tr><td><code class="inline">regex</code></td><td>正则与校验</td><td><code>re_match, re_search, re_findall, re_sub, is_email, is_digits, is_alpha</code></td></tr>
+            <tr><td><code class="inline">timer</code></td><td>秒表计时</td><td><code>timer_start, timer_elapsed, timer_stop, timer_format</code></td></tr>
+          </tbody></table>
+          <h3>如何创建 собственную библиотеку</h3>
+          <p>Вы можете создать свою библиотеку SPL, написав файл с расширением <code class="inline">.spplib</code> в папке <code class="inline">libs/</code>. Библиотека состоит из трех частей:</p>
+          <ol>
+            <li><strong>Метаданные (@lib)</strong> — строка <code class="inline">@lib name="имя"</code> задает имя библиотеки, а <code class="inline">@lib version="версия"</code> и <code class="inline">@lib description="описание"</code> — дополнительные сведения.</li>
+            <li><strong>[exports]</strong> — таблица сопоставления имен функций SPL с функциями Python. Формат: <code class="inline">имя_функции = python.имя_функции</code>. Через <code class="inline">!add(Lib "имя")</code> подключаются функции из этой секции.</li>
+            <li><strong>[python]</strong> — необязательная секция с реализацией функций на Python. Функции здесь定义ваются нормально и связываются с экспортами через <code class="python.имя"</code>.</li>
+          </ol>
+          <p>Пример минимальной библиотеки <code>mylib.spplib</code>:</p>
+          <pre>@lib name="mylib"
+@lib version="1.0"
+@lib description="Моя первая библиотека"
+
+[exports]
+my_func = python.my_func
+
+[python]
+def my_func(x):
+    return f"Привет, {x}!"</pre>
+          <p>После этого в программе можно написать <code class="inline">!add(Lib "mylib")</code> и использовать <code class="inline">print{my_func("World")}</code>.</p>
+          <p>В папке <code class="inline">libs/</code> уже находятся готовые библиотеки: <code class="inline">iostring</code>, <code class="inline">math</code>, <code class="inline">time</code> и другие (всего 20 штук). Каждая из них имеет аналогичную структуру с метаданными, экспортами и реализацией на Python.</p>
+          </section>
+          <h3>示例：查询时间、处理字符串 и случайное число</h3>
+          <pre>!add(Lib "iostring")
+!add(Lib "time")
+!add(Lib "string")
+!add(Lib "random")
+registry(Main)
+  print{"Date:"}
+  print{now_date()}
+  print{"Time:"}
+  print{now_time()}
+  print{upper("hello spl")}
+  print{random_int(1, 10)}
+  Give(Code: 0)</pre>
+          <h3>示例：几何、统计、哈希与单位换算</h3>
+          <pre>!add(Lib "iostring")
+!add(Lib "list")
+!add(Lib "geometry")
+!add(Lib "stats")
+!add(Lib "crypto")
+!add(Lib "units")
+registry(Main)
+  print{"Circle area r=3:"}
+  print{circle_area(3)}
+  print{"Is 17 prime:"}
+  print{is_prime(17)}
+  print{"Mean:"}
+  print{mean(make_list(2, 4, 6, 8))}
+  print{"100 C in F:"}
+  print{c_to_f(100)}
+  print{"SHA256:"}
+  print{sha256("hello")}
+  Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>11. 配置文件（spl.config）</h2>
+          <p>项目根目录的 <code class="inline">spl.config</code> 用于设置编译器（<code class="inline">spl.py</code>）和生成的 <code class="inline">.exe</code> 参数。格式：<code class="inline">键=值 // 注释</code>，也支持以 <code class="inline">#</code> 开头的注释。</p>
+          <pre>// Конфигурация SPL / SPL configuration
+lang=en // your language en or ru / ваш язык en или ru
+build_exe=true
+run_program=true
+clear_on_enter=true
+show_exit_code=true
+exe_pause=true
+exe_name=auto
+exe_output=dist
+exe_onefile=true
+libs_dir=libs
+loop_limit=1000000</pre>
+          <table><thead><tr><th>参数</th><th>含义</th></tr></thead><tbody>
+            <tr><td><code class="inline">lang</code></td><td>en 或 ru — 编译器和 .exe 消息语言</td></tr>
+            <tr><td><code class="inline">build_exe</code></td><td>true/false — 运行前生成 .exe</td></tr>
+            <tr><td><code class="inline">run_program</code></td><td>true/false — 构建后运行程序</td></tr>
+            <tr><td><code class="inline">clear_on_enter</code></td><td>true/false — 按 Enter 清屏</td></tr>
+            <tr><td><code class="inline">show_exit_code</code></td><td>true/false — 显示 Give(Code: N) 说明</td></tr>
+            <tr><td><code class="inline">exe_pause</code></td><td>true/false — 关闭 .exe 前等待 Enter</td></tr>
+            <tr><td><code class="inline">exe_name</code></td><td>auto 或自定义 .exe 名称</td></tr>
+            <tr><td><code class="inline">exe_output</code></td><td>.exe 输出目录（默认 dist）</td></tr>
+            <tr><td><code class="inline">exe_onefile</code></td><td>true/false — 单文件 .exe</td></tr>
+            <tr><td><code class="inline">libs_dir</code></td><td>.spplib 库目录</td></tr>
+            <tr><td><code class="inline">loop_limit</code></td><td>while 循环最大迭代次数</td></tr>
+          </tbody></table>
+        </section>
+        <section class="card">
+          <h2>12. 独立 .exe</h2>
+          <p>生成的 <code class="inline">.exe</code> 是完全独立的文件，内部已包含程序源码、所有库源码以及 <code class="inline">spl.config</code> 中的设置（语言、暂停、限制）。</p>
+          <ul>
+            <li>旁边不需要 <code class="inline">spl.py</code>、<code class="inline">libs/</code> 文件夹或 <code class="inline">spl.config</code>。</li>
+            <li>可以复制到 U 盘、移动到其他文件夹或电脑，单独运行。</li>
+            <li>关闭前等待按 Enter（由 <code class="inline">exe_pause</code> 控制）。</li>
+            <li>错误和 <code class="inline">Give(Code: N)</code> 消息使用 <code class="inline">lang</code> 指定的语言。</li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- INDONESIAN -->
+    <div class="lang" data-lang="id">
+      <div class="grid">
+        <section class="card">
+          <h2>1. Apa itu SPL</h2>
+          <p><strong>SPL</strong> adalah bahasa pemrograman kecil yang diinterpretasi dengan sintaks sederhana. Kode sumber ditulis dalam file <code class="inline">.spplc</code> dan dijalankan melalui skrip Python <code class="inline">spl.py</code>.</p>
+          <p>Mendukung fitur dasar: variabel, tipe <code class="inline">integer</code>, <code class="inline">string</code>, <code class="inline">bool</code>, kondisi <code class="inline">if/else</code>, loop <code class="inline">while</code>, aritmetika, dan impor library.</p>
+        </section>
+        <section class="card">
+          <h2>2. Mulai Cepat</h2>
+          <h3>Menjalankan</h3>
+          <pre>python spl.py</pre>
+          <p>Setelah dijalankan, program akan meminta nama file:</p>
+          <pre>Введите имя файла SPL (.spplc): hello</pre>
+          <p>Anda bisa memasukkan nama dengan atau tanpa ekstensi (<code class="inline">hello.spplc</code> atau <code class="inline">hello</code>). Path seperti <code class="inline">examples/hello</code> juga bisa.</p>
+          <h3>Contoh minimal</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  print{"Hello World!"}
+  Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>3. Sintaks Bahasa</h2>
+          <h3>3.1 Struktur program</h3>
+          <ul>
+            <li><code class="inline">!add(Lib "name")</code> — mengimpor library dari folder <code class="inline">libs/</code>.</li>
+            <li><code class="inline">registry(Main)</code> — titik masuk program.</li>
+            <li>Blok kode menggunakan indentasi (disarankan 2 spasi).</li>
+            <li>Blok <code class="inline">if</code> dan <code class="inline">while</code> ditutup dengan <code class="inline">end</code>.</li>
+            <li>Komentar dimulai dengan <code class="inline">#</code>.</li>
+          </ul>
+          <h3>3.2 Tipe data</h3>
+          <table><thead><tr><th>Tipe</th><th>Contoh</th><th>Deskripsi</th></tr></thead><tbody>
+            <tr><td><code>integer</code></td><td><code>0</code>, <code>42</code>, <code>-7</code></td><td>Bilangan bulat</td></tr>
+            <tr><td><code>string</code></td><td><code>"Hello"</code></td><td>Teks dalam tanda kutip ganda</td></tr>
+            <tr><td><code>bool</code></td><td><code>true</code>, <code>false</code></td><td>Nilai boolean</td></tr>
+          </tbody></table>
+          <h3>3.3 Variabel dan assignment</h3>
+          <pre>x = 10
+name = "Alex"
+ok = true</pre>
+          <h3>3.4 Operator</h3>
+          <table><thead><tr><th>Kategori</th><th>Operator</th><th>Contoh</th></tr></thead><tbody>
+            <tr><td>Aritmetika</td><td><code>+ - * /</code></td><td><code>a + b</code>, <code>a * 2</code></td></tr>
+            <tr><td>Perbandingan</td><td><code>== != &lt; &gt; &lt;= &gt;=</code></td><td><code>x &gt; 0</code></td></tr>
+            <tr><td>Logika</td><td><code>and</code>, <code>or</code>, <code>not</code></td><td><code>x &gt; 0 and not done</code></td></tr>
+            <tr><td>Assignment</td><td><code>=</code></td><td><code>x = 5</code></td></tr>
+          </tbody></table>
+          <div class="note"><strong>Catatan:</strong> <code>/</code> melakukan pembagian biasa (hasil bisa berupa pecahan).</div>
+          <h3>3.5 Pemanggilan fungsi</h3>
+          <p>Di SPL, fungsi dipanggil dengan kurung kurawal:</p>
+          <pre>print{"Hello"}
+print{42}</pre>
+          <h3>3.6 Kondisi (if / else)</h3>
+          <pre>if (x &gt; 0)
+  print{"positive"}
+else
+  print{"zero or negative"}
+end</pre>
+          <h3>3.7 Perulangan (while)</h3>
+          <pre>i = 0
+while (i &lt; 3)
+  print{i}
+  i = i + 1
+end</pre>
+          <h3>3.8 Mengakhiri program</h3>
+          <pre>Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>4. Fungsi dan Perintah Bawaan</h2>
+          <table><thead><tr><th>Nama</th><th>Sintaks</th><th>Deskripsi</th><th>Contoh</th></tr></thead><tbody>
+            <tr><td><code>print</code></td><td><code>print{value}</code></td><td>Mencetak nilai ke konsol</td><td><code>print{"Hello"}</code></td></tr>
+            <tr><td><code>input</code></td><td><code>input{"Prompt: "}</code></td><td>Membaca satu baris input dari konsol</td><td><code>name = input{"Name: "}</code></td></tr>
+            <tr><td><code>Give</code></td><td><code>Give(Code: 0)</code></td><td>Mengakhiri program dengan kode keluar</td><td><code>Give(Code: 0)</code></td></tr>
+          </tbody></table>
+          <p class="muted"><code>print</code> dan <code>input</code> diekspor oleh library <code>iostring</code>.</p>
+        </section>
+        <section class="card">
+          <h2>5. Library (.spplib)</h2>
+          <p>Library disimpan di folder <code class="inline">libs/</code> dengan ekstensi <code class="inline">.spplib</code>. Satu file berisi metadata (deskripsi) dan ekspor/implementasi fungsi.</p>
+          <h3>5.1 Format library</h3>
+          <pre>@lib name="iostring"
+@lib version="1.0"
+@lib description="Fungsi I/O dasar untuk SPL"
+
+[exports]
+print = builtin.print
+input = builtin.input
+
+[python]
+# Opsional: fungsi Python untuk library
+# def my_func(...): ...</pre>
+          <h3>5.2 Cara kerja</h3>
+          <ul>
+            <li><code class="inline">@lib ...</code> — metadata library.</li>
+            <li><code class="inline">[exports]</code> — nama yang diekspos ke SPL.</li>
+            <li><code class="inline">builtin.*</code> — mengikat ke fungsi bawaan runtime.</li>
+            <li><code class="inline">python.*</code> — mengikat ke fungsi dari bagian <code class="inline">[python]</code>.</li>
+            <li><code class="inline">!add(Lib "iostring")</code> memuat <code class="inline">libs/iostring.spplib</code>.</li>
+          </ul>
+          <h3>5.3 Contoh library kustom</h3>
+          <pre>@lib name="math"
+@lib version="1.0"
+@lib description="Fungsi matematika sederhana untuk SPL"
+
+[exports]
+abs = python.abs_val
+pow = python.pow_val
+
+[python]
+def abs_val(x):
+    return abs(x)
+
+def pow_val(a, b):
+    return a ** b</pre>
+        </section>
+        <section class="card">
+          <h2>6. Contoh Program</h2>
+          <h3>Hello World</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  print{"Hello World!"}
+  Give(Code: 0)</pre>
+          <h3>Kondisi dan bool</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  x = 7
+  is_big = x &gt; 5
+  if (is_big)
+    print{"x is big"}
+  else
+    print{"x is small"}
+  end
+  Give(Code: 0)</pre>
+          <h3>Loop dan aritmetika</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  i = 1
+  sum = 0
+  while (i &lt;= 5)
+    sum = sum + i
+    i = i + 1
+  end
+  print{"Sum 1..5 ="}
+  print{sum}
+  Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>7. Error dan Diagnostik</h2>
+          <table><thead><tr><th>Tipe error</th><th>Penyebab umum</th></tr></thead><tbody>
+            <tr><td>Syntax error</td><td>Tanda kutip/kurung hilang, karakter tidak dikenal</td></tr>
+            <tr><td>Name error</td><td>Variabel atau fungsi tidak dikenal</td></tr>
+            <tr><td>Type error</td><td>Tipe argumen salah (mis. bukan angka dalam aritmetika)</td></tr>
+            <tr><td>Runtime error</td><td>Pembagian dengan nol, library tidak ditemukan, pemanggilan gagal</td></tr>
+          </tbody></table>
+        </section>
+        <section class="card">
+          <h2>8. Fungsi (function)</h2>
+          <p>Fungsi dideklarasikan setelah <code class="inline">registry(Main)</code> dan dapat dipanggil dari program.</p>
+          <pre>function(Name: say; input type: string = variable)
+  print{variable}
+  give(Func: end)</pre>
+          <ul>
+            <li><code class="inline">Name:</code> — nama fungsi.</li>
+            <li><code class="inline">input type:</code> — tipe parameter (<code>string</code>, <code>integer</code>, <code>bool</code>, <code>any</code>).</li>
+            <li><code class="inline">= variable</code> — nama parameter.</li>
+            <li><code class="inline">give(Func: end)</code> — mengakhiri fungsi (tidak keluar dari seluruh program).</li>
+          </ul>
+          <h3>Memanggil fungsi</h3>
+          <p>Pemanggilan: <code class="inline">func(name: NAMA; variable: nilai)</code> — <code class="inline">name</code> memilih fungsi, <code class="inline">variable</code> mengirim argumen. <code class="inline">func{name: NAMA; variable: nilai}</code> juga berfungsi.</p>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  func(name: say; variable: "Hello from function!")
+  Give(Code: 0)
+
+function(Name: say; input type: string = variable)
+  print{variable}
+  give(Func: end)</pre>
+        </section>
+        <section class="card">
+          <h2>9. Kode Keluar Give(Code: N)</h2>
+          <p>Kode yang diberikan ke <code class="inline">Give(Code: N)</code> ditampilkan di kompilator dan di file <code>.exe</code> sebagai pesan selesai/error.</p>
+          <table><thead><tr><th>Kode</th><th>Arti</th></tr></thead><tbody>
+            <tr><td><code>0</code></td><td>Selesai sukses</td></tr>
+            <tr><td><code>1</code></td><td>Error umum</td></tr>
+            <tr><td><code>2</code></td><td>Error input/file</td></tr>
+            <tr><td><code>3</code></td><td>Error kompilasi (sintaks)</td></tr>
+            <tr><td><code>4</code></td><td>Error runtime</td></tr>
+            <tr><td><code>5</code></td><td>Error nama</td></tr>
+            <tr><td><code>6</code></td><td>Error tipe</td></tr>
+            <tr><td><code>7</code></td><td>Error library</td></tr>
+            <tr><td><code>8</code></td><td>Pembagian dengan nol</td></tr>
+            <tr><td><code>9</code></td><td>Batas loop terlampaui</td></tr>
+            <tr><td><code>10</code> dan lainnya</td><td>Kode keluar tidak dikenal</td></tr>
+          </tbody></table>
+        </section>
+        <section class="card">
+          <h2>10. Library (libs/)</h2>
+          <p>Library memperluas bahasa: sertakan dengan <code class="inline">!add(Lib "nama")</code> di awal berkas. Banyak library bisa dipakai sekaligus. Berkas library ada di folder <code class="inline">libs/</code> dengan ekstensi <code class="inline">.spplib</code>.</p>
+          <table><thead><tr><th>Library</th><th>Fungsi/</th><th>Fungsi-fungsi</th></tr></thead><tbody>
+            <tr><td><code class="inline">iostring</code></td><td>Input/output teks</td><td><code>print, input</code></td></tr>
+            <tr><td><code class="inline">math</code></td><td>Matematika dasar</td><td><code>abs, pow, max, min</code></td></tr>
+            <tr><td><code class="inline">time</code></td><td>Tanggal/waktu dan jeda</td><td><code>now_time, now_date, timestamp, sleep, year, month, day, hour, minute, second, weekday, format_now</code></td></tr>
+            <tr><td><code class="inline">random</code></td><td>Angka acak dan pilihan</td><td><code>random_int, random_float, random_bool, choice, shuffle, sample_list</code></td></tr>
+            <tr><td><code class="inline">string</code></td><td>Operasi string</td><td><code>upper, lower, strip, replace, contains, starts_with, ends_with, length, split, reverse, join_text</code></td></tr>
+            <tr><td><code class="inline">list</code></td><td>Alat bantu list</td><td><code>make_list, size, first, last, push, pop, contains_item, sort_list, join_list</code></td></tr>
+            <tr><td><code class="inline">convert</code></td><td>Konversi tipe</td><td><code>to_int, to_float, to_str, to_bool, is_number, round_num, abs_num</code></td></tr>
+            <tr><td><code class="inline">file</code></td><td>Baca/tulis berkas</td><td><code>read_file, write_file, append_file, file_exists, delete_file</code></td></tr>
+            <tr><td><code class="inline">system</code></td><td>Info sistem</td><td><code>os_name, cwd, list_dir, env_get, clear_screen, is_windows</code></td></tr>
+            <tr><td><code class="inline">json</code></td><td>Alat JSON</td><td><code>to_json, parse_json, json_pretty</code></td></tr>
+                      <tr><td><code class="inline">geometry</code></td><td>Geometri dan bilangan</td><td><code>circle_area, circle_perimeter, rect_area, triangle_area, sqrt, factorial, gcd, lcm, is_prime</code></td></tr>
+            <tr><td><code class="inline">stats</code></td><td>Statistik data</td><td><code>mean, median, mode, sum_val, min_val, max_val, variance, std_dev, percent, count</code></td></tr>
+            <tr><td><code class="inline">crypto</code></td><td>Hash dan encoding</td><td><code>md5, sha256, base64_encode, base64_decode, rot13, uuid_new</code></td></tr>
+            <tr><td><code class="inline">text_art</code></td><td>Gaya teks konsol</td><td><code>color, bold, banner, repeat_text, center_text, rule, rainbow</code></td></tr>
+            <tr><td><code class="inline">csv</code></td><td>Tabel CSV</td><td><code>csv_parse, csv_format, csv_read, csv_save, csv_column, csv_row_count</code></td></tr>
+            <tr><td><code class="inline">log</code></td><td>Logging berwaktu</td><td><code>log_info, log_warn, log_error, log_debug, log_to_file, log_history</code></td></tr>
+            <tr><td><code class="inline">cli</code></td><td>Menu konsol dan progres</td><td><code>cli_pause, cli_confirm, cli_menu, cli_progress, cli_title, cli_clear</code></td></tr>
+            <tr><td><code class="inline">units</code></td><td>Konversi satuan</td><td><code>km_to_mi, mi_to_km, c_to_f, f_to_c, kg_to_lb, m_to_ft, sec_to_hms</code></td></tr>
+            <tr><td><code class="inline">regex</code></td><td>Regex dan validasi</td><td><code>re_match, re_search, re_findall, re_sub, is_email, is_digits, is_alpha</code></td></tr>
+            <tr><td><code class="inline">timer</code></td><td>Stopwatch</td><td><code>timer_start, timer_elapsed, timer_stop, timer_format</code></td></tr>
+          </tbody></table>
+          <h3>Contoh: jam, string, dan angka acak</h3>
+          <pre>!add(Lib "iostring")
+!add(Lib "time")
+!add(Lib "string")
+!add(Lib "random")
+registry(Main)
+  print{"Date:"}
+  print{now_date()}
+  print{"Time:"}
+  print{now_time()}
+  print{upper("hello spl")}
+  print{random_int(1, 10)}
+  Give(Code: 0)</pre>
+          <h3>Contoh: geometri, statistik, hash, dan konversi satuan</h3>
+          <pre>!add(Lib "iostring")
+!add(Lib "list")
+!add(Lib "geometry")
+!add(Lib "stats")
+!add(Lib "crypto")
+!add(Lib "units")
+registry(Main)
+  print{"Circle area r=3:"}
+  print{circle_area(3)}
+  print{"Is 17 prime:"}
+  print{is_prime(17)}
+  print{"Mean:"}
+  print{mean(make_list(2, 4, 6, 8))}
+  print{"100 C in F:"}
+  print{c_to_f(100)}
+  print{"SHA256:"}
+  print{sha256("hello")}
+  Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>11. Berkas konfigurasi (spl.config)</h2>
+          <p>Di akar proyek ada <code class="inline">spl.config</code> untuk mengatur kompilator (<code class="inline">spl.py</code>) dan <code class="inline">.exe</code> yang dihasilkan. Format: <code class="inline">kunci=nilai // komentar</code>, komentar juga boleh diawali <code class="inline">#</code>.</p>
+          <pre>// Конфигурация SPL / SPL configuration
+lang=en // your language en or ru / ваш язык en или ru
+build_exe=true
+run_program=true
+clear_on_enter=true
+show_exit_code=true
+exe_pause=true
+exe_name=auto
+exe_output=dist
+exe_onefile=true
+libs_dir=libs
+loop_limit=1000000</pre>
+          <table><thead><tr><th>Parameter</th><th>Arti</th></tr></thead><tbody>
+            <tr><td><code class="inline">lang</code></td><td>en atau ru — bahasa pesan kompilator dan .exe</td></tr>
+            <tr><td><code class="inline">build_exe</code></td><td>true/false — bangun .exe sebelum menjalankan</td></tr>
+            <tr><td><code class="inline">run_program</code></td><td>true/false — jalankan program setelah build</td></tr>
+            <tr><td><code class="inline">clear_on_enter</code></td><td>true/false — bersihkan terminal saat Enter</td></tr>
+            <tr><td><code class="inline">show_exit_code</code></td><td>true/false — tampilkan pesan Give(Code: N)</td></tr>
+            <tr><td><code class="inline">exe_pause</code></td><td>true/false — tunggu Enter sebelum menutup .exe</td></tr>
+            <tr><td><code class="inline">exe_name</code></td><td>auto atau nama kustom untuk .exe</td></tr>
+            <tr><td><code class="inline">exe_output</code></td><td>folder keluaran .exe (default dist)</td></tr>
+            <tr><td><code class="inline">exe_onefile</code></td><td>true/false — .exe satu berkas</td></tr>
+            <tr><td><code class="inline">libs_dir</code></td><td>folder berisi library .spplib</td></tr>
+            <tr><td><code class="inline">loop_limit</code></td><td>batas iterasi loop while</td></tr>
+          </tbody></table>
+        </section>
+        <section class="card">
+          <h2>12. .exe mandiri</h2>
+          <p><code class="inline">.exe</code> yang dibangun benar-benar mandiri: kode program, semua sumber library, dan pengaturan dari <code class="inline">spl.config</code> (bahasa, jeda, batas) tersimpan di dalamnya.</p>
+          <ul>
+            <li>Tidak membutuhkan <code class="inline">spl.py</code>, folder <code class="inline">libs/</code>, atau <code class="inline">spl.config</code> di sebelahnya.</li>
+            <li>Bisa disalin ke flashdisk, dipindah ke folder/PC lain, dan dijalankan sendiri.</li>
+            <li>Menunggu Enter sebelum menutup (diatur oleh <code class="inline">exe_pause</code>).</li>
+            <li>Pesan error dan <code class="inline">Give(Code: N)</code> memakai bahasa dari <code class="inline">lang</code>.</li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- KOREAN -->
+    <div class="lang" data-lang="ko">
+      <div class="grid">
+        <section class="card">
+          <h2>1. SPL이란?</h2>
+          <p><strong>SPL</strong>은 문법이 간단한 소형 인터프리터 언어입니다. 소스 코드는 <code class="inline">.spplc</code> 파일에 작성하며, Python 스크립트 <code class="inline">spl.py</code>로 실행합니다.</p>
+          <p>기본 기능을 지원합니다: 변수, <code class="inline">integer</code> / <code class="inline">string</code> / <code class="inline">bool</code> 타입, <code class="inline">if/else</code> 조건문, <code class="inline">while</code> 반복문, 산술 연산, 라이브러리 가져오기.</p>
+        </section>
+        <section class="card">
+          <h2>2. 빠른 시작</h2>
+          <h3>실행</h3>
+          <pre>python spl.py</pre>
+          <p>실행하면 파일 이름을 입력하라는 메시지가 표시됩니다:</p>
+          <pre>Введите имя файла SPL (.spplc): hello</pre>
+          <p>확장자를 포함하거나(<code class="inline">hello.spplc</code>) 생략할 수 있습니다(<code class="inline">hello</code>). <code class="inline">examples/hello</code> 같은 경로도 가능합니다.</p>
+          <h3>최소 예제</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  print{"Hello World!"}
+  Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>3. 언어 문법</h2>
+          <h3>3.1 프로그램 구조</h3>
+          <ul>
+            <li><code class="inline">!add(Lib "name")</code> — <code class="inline">libs/</code> 폴더에서 라이브러리를 가져옵니다.</li>
+            <li><code class="inline">registry(Main)</code> — 프로그램 진입점.</li>
+            <li>코드 블록은 들여쓰기를 사용합니다(공백 2칸 권장).</li>
+            <li><code class="inline">if</code>와 <code class="inline">while</code> 블록은 <code class="inline">end</code>로 끝납니다.</li>
+            <li>주석은 <code class="inline">#</code>으로 시작합니다.</li>
+          </ul>
+          <h3>3.2 데이터 타입</h3>
+          <table><thead><tr><th>타입</th><th>예시</th><th>설명</th></tr></thead><tbody>
+            <tr><td><code>integer</code></td><td><code>0</code>, <code>42</code>, <code>-7</code></td><td>정수</td></tr>
+            <tr><td><code>string</code></td><td><code>"Hello"</code></td><td>큰따옴표 문자열</td></tr>
+            <tr><td><code>bool</code></td><td><code>true</code>, <code>false</code></td><td>불리언 값</td></tr>
+          </tbody></table>
+          <h3>3.3 변수와 대입</h3>
+          <pre>x = 10
+name = "Alex"
+ok = true</pre>
+          <h3>3.4 연산자</h3>
+          <table><thead><tr><th>분류</th><th>연산자</th><th>예시</th></tr></thead><tbody>
+            <tr><td>산술</td><td><code>+ - * /</code></td><td><code>a + b</code>, <code>a * 2</code></td></tr>
+            <tr><td>비교</td><td><code>== != &lt; &gt; &lt;= &gt;=</code></td><td><code>x &gt; 0</code></td></tr>
+            <tr><td>논리</td><td><code>and</code>, <code>or</code>, <code>not</code></td><td><code>x &gt; 0 and not done</code></td></tr>
+            <tr><td>대입</td><td><code>=</code></td><td><code>x = 5</code></td></tr>
+          </tbody></table>
+          <div class="note"><strong>참고:</strong> <code>/</code>는 일반 나눗셈을 수행합니다(결과가 소수일 수 있음).</div>
+          <h3>3.5 함수 호출</h3>
+          <p>SPL에서는 중괄호로 함수를 호출합니다:</p>
+          <pre>print{"Hello"}
+print{42}</pre>
+          <h3>3.6 조건문 (if / else)</h3>
+          <pre>if (x &gt; 0)
+  print{"positive"}
+else
+  print{"zero or negative"}
+end</pre>
+          <h3>3.7 반복문 (while)</h3>
+          <pre>i = 0
+while (i &lt; 3)
+  print{i}
+  i = i + 1
+end</pre>
+          <h3>3.8 프로그램 종료</h3>
+          <pre>Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>4. 내장 함수 및 명령</h2>
+          <table><thead><tr><th>이름</th><th>문법</th><th>설명</th><th>예시</th></tr></thead><tbody>
+            <tr><td><code>print</code></td><td><code>print{value}</code></td><td>콘솔에 값을 출력</td><td><code>print{"Hello"}</code></td></tr>
+            <tr><td><code>input</code></td><td><code>input{"Prompt: "}</code></td><td>콘솔에서 한 줄 입력 받기</td><td><code>name = input{"Name: "}</code></td></tr>
+            <tr><td><code>Give</code></td><td><code>Give(Code: 0)</code></td><td>반환 코드와 함께 프로그램 종료</td><td><code>Give(Code: 0)</code></td></tr>
+          </tbody></table>
+          <p class="muted"><code>print</code>와 <code>input</code>은 <code>iostring</code> 라이브러리에서 제공합니다.</p>
+        </section>
+        <section class="card">
+          <h2>5. 라이브러리 (.spplib)</h2>
+          <p>라이브러리는 <code class="inline">libs/</code> 폴더에 <code class="inline">.spplib</code> 확장자로 저장됩니다. 하나의 파일에 메타데이터(설명)와 함수 내보내기/구현이 함께 들어 있습니다.</p>
+          <h3>5.1 라이브러리 형식</h3>
+          <pre>@lib name="iostring"
+@lib version="1.0"
+@lib description="SPL용 기본 입출력 함수"
+
+[exports]
+print = builtin.print
+input = builtin.input
+
+[python]
+# 선택 사항: 라이브러리용 Python 함수
+# def my_func(...): ...</pre>
+          <h3>5.2 동작 방식</h3>
+          <ul>
+            <li><code class="inline">@lib ...</code> — 라이브러리 메타데이터.</li>
+            <li><code class="inline">[exports]</code> — SPL에 노출할 이름.</li>
+            <li><code class="inline">builtin.*</code> — 런타임 내장 함수에 연결.</li>
+            <li><code class="inline">python.*</code> — <code class="inline">[python]</code> 섹션의 함수에 연결.</li>
+            <li><code class="inline">!add(Lib "iostring")</code>는 <code class="inline">libs/iostring.spplib</code>를 로드합니다.</li>
+          </ul>
+          <h3>5.3 사용자 라이브러리 예제</h3>
+          <pre>@lib name="math"
+@lib version="1.0"
+@lib description="SPL용 간단한 수학 함수"
+
+[exports]
+abs = python.abs_val
+pow = python.pow_val
+
+[python]
+def abs_val(x):
+    return abs(x)
+
+def pow_val(a, b):
+    return a ** b</pre>
+        </section>
+        <section class="card">
+          <h2>6. 프로그램 예제</h2>
+          <h3>Hello World</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  print{"Hello World!"}
+  Give(Code: 0)</pre>
+          <h3>조건문과 bool</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  x = 7
+  is_big = x &gt; 5
+  if (is_big)
+    print{"x is big"}
+  else
+    print{"x is small"}
+  end
+  Give(Code: 0)</pre>
+          <h3>반복문과 산술</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  i = 1
+  sum = 0
+  while (i &lt;= 5)
+    sum = sum + i
+    i = i + 1
+  end
+  print{"Sum 1..5 ="}
+  print{sum}
+  Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>7. 오류 및 진단</h2>
+          <table><thead><tr><th>오류 유형</th><th>일반적인 원인</th></tr></thead><tbody>
+            <tr><td>Syntax error</td><td>따옴표/괄호 누락, 알 수 없는 문자</td></tr>
+            <tr><td>Name error</td><td>알 수 없는 변수 또는 함수</td></tr>
+            <tr><td>Type error</td><td>잘못된 인자 타입(예: 산술 연산에 숫자가 아님)</td></tr>
+            <tr><td>Runtime error</td><td>0으로 나누기, 라이브러리 없음, 호출 실패</td></tr>
+          </tbody></table>
+        </section>
+        <section class="card">
+          <h2>8. 함수 (function)</h2>
+          <p>함수는 <code class="inline">registry(Main)</code> 뒤에 선언하며 프로그램에서 호출할 수 있습니다.</p>
+          <pre>function(Name: say; input type: string = variable)
+  print{variable}
+  give(Func: end)</pre>
+          <ul>
+            <li><code class="inline">Name:</code> — 함수 이름.</li>
+            <li><code class="inline">input type:</code> — 매개변수 타입(<code>string</code>, <code>integer</code>, <code>bool</code>, <code>any</code>).</li>
+            <li><code class="inline">= variable</code> — 매개변수 이름.</li>
+            <li><code class="inline">give(Func: end)</code> — 함수 종료(전체 프로그램 종료는 아님).</li>
+          </ul>
+          <h3>함수 호출</h3>
+          <p>호출: <code class="inline">func(name: 함수명; variable: 값)</code> — <code class="inline">name</code>은 함수를 지정하고 <code class="inline">variable</code>은 인자를 전달합니다. <code class="inline">func{name: 함수명; variable: 값}</code>도 동작합니다.</p>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  func(name: say; variable: "Hello from function!")
+  Give(Code: 0)
+
+function(Name: say; input type: string = variable)
+  print{variable}
+  give(Func: end)</pre>
+        </section>
+        <section class="card">
+          <h2>9. 종료 코드 Give(Code: N)</h2>
+          <p><code class="inline">Give(Code: N)</code>에 전달된 코드는 컴파일러와 생성된 <code>.exe</code>에서 완료/오류 메시지로 표시됩니다.</p>
+          <table><thead><tr><th>코드</th><th>의미</th></tr></thead><tbody>
+            <tr><td><code>0</code></td><td>성공</td></tr>
+            <tr><td><code>1</code></td><td>일반 오류</td></tr>
+            <tr><td><code>2</code></td><td>입력/파일 오류</td></tr>
+            <tr><td><code>3</code></td><td>컴파일(문법) 오류</td></tr>
+            <tr><td><code>4</code></td><td>런타임 오류</td></tr>
+            <tr><td><code>5</code></td><td>이름 오류</td></tr>
+            <tr><td><code>6</code></td><td>타입 오류</td></tr>
+            <tr><td><code>7</code></td><td>라이브러리 오류</td></tr>
+            <tr><td><code>8</code></td><td>0으로 나누기</td></tr>
+            <tr><td><code>9</code></td><td>반복 횟수 초과</td></tr>
+            <tr><td><code>10</code> 및 기타</td><td>알 수 없는 종료 코드</td></tr>
+          </tbody></table>
+        </section>
+        <section class="card">
+          <h2>10. 라이브러리 (libs/)</h2>
+          <p>라이브러리는 언어를 확장합니다. 파일 맨 위에 <code class="inline">!add(Lib "이름")</code>을 쓰면 되고, 여러 개를 동시에 불러올 수 있습니다. 라이브러리 파일은 <code class="inline">libs/</code> 폴더에 <code class="inline">.spplib</code> 확장자로 있습니다.</p>
+          <table><thead><tr><th>라이브러리</th><th>용도</th><th>함수</th></tr></thead><tbody>
+            <tr><td><code class="inline">iostring</code></td><td>텍스트 입력/출력</td><td><code>print, input</code></td></tr>
+            <tr><td><code class="inline">math</code></td><td>기본 수학</td><td><code>abs, pow, max, min</code></td></tr>
+            <tr><td><code class="inline">time</code></td><td>날짜·시간 조회 및 대기</td><td><code>now_time, now_date, timestamp, sleep, year, month, day, hour, minute, second, weekday, format_now</code></td></tr>
+            <tr><td><code class="inline">random</code></td><td>난수와 무작위 선택</td><td><code>random_int, random_float, random_bool, choice, shuffle, sample_list</code></td></tr>
+            <tr><td><code class="inline">string</code></td><td>문자열 처리</td><td><code>upper, lower, strip, replace, contains, starts_with, ends_with, length, split, reverse, join_text</code></td></tr>
+            <tr><td><code class="inline">list</code></td><td>리스트 도구</td><td><code>make_list, size, first, last, push, pop, contains_item, sort_list, join_list</code></td></tr>
+            <tr><td><code class="inline">convert</code></td><td>타입 변환</td><td><code>to_int, to_float, to_str, to_bool, is_number, round_num, abs_num</code></td></tr>
+            <tr><td><code class="inline">file</code></td><td>파일 읽기/쓰기</td><td><code>read_file, write_file, append_file, file_exists, delete_file</code></td></tr>
+            <tr><td><code class="inline">system</code></td><td>시스템 정보</td><td><code>os_name, cwd, list_dir, env_get, clear_screen, is_windows</code></td></tr>
+            <tr><td><code class="inline">json</code></td><td>JSON 도구</td><td><code>to_json, parse_json, json_pretty</code></td></tr>
+                      <tr><td><code class="inline">geometry</code></td><td>기하와 수론</td><td><code>circle_area, circle_perimeter, rect_area, triangle_area, sqrt, factorial, gcd, lcm, is_prime</code></td></tr>
+            <tr><td><code class="inline">stats</code></td><td>데이터 통계</td><td><code>mean, median, mode, sum_val, min_val, max_val, variance, std_dev, percent, count</code></td></tr>
+            <tr><td><code class="inline">crypto</code></td><td>해시와 인코딩</td><td><code>md5, sha256, base64_encode, base64_decode, rot13, uuid_new</code></td></tr>
+            <tr><td><code class="inline">text_art</code></td><td>콘솔 텍스트 꾸미기</td><td><code>color, bold, banner, repeat_text, center_text, rule, rainbow</code></td></tr>
+            <tr><td><code class="inline">csv</code></td><td>CSV 표</td><td><code>csv_parse, csv_format, csv_read, csv_save, csv_column, csv_row_count</code></td></tr>
+            <tr><td><code class="inline">log</code></td><td>시간 기록 로그</td><td><code>log_info, log_warn, log_error, log_debug, log_to_file, log_history</code></td></tr>
+            <tr><td><code class="inline">cli</code></td><td>콘솔 메뉴와 진행률</td><td><code>cli_pause, cli_confirm, cli_menu, cli_progress, cli_title, cli_clear</code></td></tr>
+            <tr><td><code class="inline">units</code></td><td>단위 변환</td><td><code>km_to_mi, mi_to_km, c_to_f, f_to_c, kg_to_lb, m_to_ft, sec_to_hms</code></td></tr>
+            <tr><td><code class="inline">regex</code></td><td>정규식과 검증</td><td><code>re_match, re_search, re_findall, re_sub, is_email, is_digits, is_alpha</code></td></tr>
+            <tr><td><code class="inline">timer</code></td><td>스톱워치</td><td><code>timer_start, timer_elapsed, timer_stop, timer_format</code></td></tr>
+          </tbody></table>
+          <h3>예제: 시간 조회, 문자열, 난수</h3>
+          <pre>!add(Lib "iostring")
+!add(Lib "time")
+!add(Lib "string")
+!add(Lib "random")
+registry(Main)
+  print{"Date:"}
+  print{now_date()}
+  print{"Time:"}
+  print{now_time()}
+  print{upper("hello spl")}
+  print{random_int(1, 10)}
+  Give(Code: 0)</pre>
+          <h3>예제: 기하, 통계, 해시, 단위 변환</h3>
+          <pre>!add(Lib "iostring")
+!add(Lib "list")
+!add(Lib "geometry")
+!add(Lib "stats")
+!add(Lib "crypto")
+!add(Lib "units")
+registry(Main)
+  print{"Circle area r=3:"}
+  print{circle_area(3)}
+  print{"Is 17 prime:"}
+  print{is_prime(17)}
+  print{"Mean:"}
+  print{mean(make_list(2, 4, 6, 8))}
+  print{"100 C in F:"}
+  print{c_to_f(100)}
+  print{"SHA256:"}
+  print{sha256("hello")}
+  Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>11. 설정 파일 (spl.config)</h2>
+          <p>프로젝트 루트의 <code class="inline">spl.config</code>는 컴파일러(<code class="inline">spl.py</code>)와 생성된 <code class="inline">.exe</code>의 매개변수를 정합니다. 형식: <code class="inline">키=값 // 주석</code>, <code class="inline">#</code> 주석도 가능합니다.</p>
+          <pre>// Конфигурация SPL / SPL configuration
+lang=en // your language en or ru / ваш язык en или ru
+build_exe=true
+run_program=true
+clear_on_enter=true
+show_exit_code=true
+exe_pause=true
+exe_name=auto
+exe_output=dist
+exe_onefile=true
+libs_dir=libs
+loop_limit=1000000</pre>
+          <table><thead><tr><th>매개변수</th><th>의미</th></tr></thead><tbody>
+            <tr><td><code class="inline">lang</code></td><td>en 또는 ru — 컴파일러와 .exe 메시지 언어</td></tr>
+            <tr><td><code class="inline">build_exe</code></td><td>true/false — 실행 전 .exe 빌드</td></tr>
+            <tr><td><code class="inline">run_program</code></td><td>true/false — 빌드 후 프로그램 실행</td></tr>
+            <tr><td><code class="inline">clear_on_enter</code></td><td>true/false — Enter 시 터미널 지우기</td></tr>
+            <tr><td><code class="inline">show_exit_code</code></td><td>true/false — Give(Code: N) 설명 표시</td></tr>
+            <tr><td><code class="inline">exe_pause</code></td><td>true/false — .exe 종료 전 Enter 대기</td></tr>
+            <tr><td><code class="inline">exe_name</code></td><td>auto 또는 사용자 지정 .exe 이름</td></tr>
+            <tr><td><code class="inline">exe_output</code></td><td>.exe 출력 폴더(기본 dist)</td></tr>
+            <tr><td><code class="inline">exe_onefile</code></td><td>true/false — 단일 파일 .exe</td></tr>
+            <tr><td><code class="inline">libs_dir</code></td><td>.spplib 라이브러리 폴더</td></tr>
+            <tr><td><code class="inline">loop_limit</code></td><td>while 반복 최대 횟수</td></tr>
+          </tbody></table>
+        </section>
+        <section class="card">
+          <h2>12. 독립 실행 .exe</h2>
+          <p>생성된 <code class="inline">.exe</code>는 완전히 독립적인 파일입니다. 프로그램 소스, 모든 라이브러리 소스, <code class="inline">spl.config</code> 설정(언어, 대기, 제한)이 파일 안에 들어 있습니다.</p>
+          <ul>
+            <li>옆에 <code class="inline">spl.py</code>, <code class="inline">libs/</code> 폴더, <code class="inline">spl.config</code>가 없어도 됩니다.</li>
+            <li>USB 드라이브에 복사하거나 다른 폴더·PC로 옮겨 단독 실행할 수 있습니다.</li>
+            <li>닫기 전에 Enter를 기다립니다(<code class="inline">exe_pause</code>로 조절).</li>
+            <li>오류 및 <code class="inline">Give(Code: N)</code> 메시지는 <code class="inline">lang</code> 언어로 표시됩니다.</li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- MURINSKY -->
+    <div class="lang" data-lang="mu">
+      <div class="grid">
+        <section class="card">
+          <h2>1. Чё это за SPL</h2>
+          <p><strong>SPL</strong> — это маленький интерпретируемый язык муринский, с простым синтаксисом. Код пишем в файлах <code class="inline">.spplc</code>, а запуск-то делаем через Python-скрипт <code class="inline">spl.py</code>.</p>
+          <p>Есть базовые штуки: переменные, типы <code class="inline">integer</code>, <code class="inline">string</code>, <code class="inline">bool</code>, условия <code class="inline">if/else</code>, цикл <code class="inline">while</code>, арифметика и подключение библиотек. Реально просто, без апокалипсиса-то.</p>
+        </section>
+        <section class="card">
+          <h2>2. Быстрый старт (быстренько-то)</h2>
+          <h3>Запуск</h3>
+          <pre>python spl.py</pre>
+          <p>После запуска программа спросит имя файла:</p>
+          <pre>Введите имя файла SPL (.spplc): hello</pre>
+          <p>Можно ввести имя с расширением (<code class="inline">hello.spplc</code>) или без него (<code class="inline">hello</code>). Путь тоже можно, например <code class="inline">examples/hello</code>. Ясно-то.</p>
+          <h3>Минимальный пример</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  print{"Hello World!"}
+  Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>3. Синтаксис языка муринского</h2>
+          <h3>3.1 Структура программы</h3>
+          <ul>
+            <li><code class="inline">!add(Lib "name")</code> — подключить библиотеку из папки <code class="inline">libs/</code>.</li>
+            <li><code class="inline">registry(Main)</code> — входъ в программу (точка старта).</li>
+            <li>Блоки кода пишем отступами (2 пробела, реально нормально).</li>
+            <li>Блоки <code class="inline">if</code> и <code class="inline">while</code> закрываются словом <code class="inline">end</code>.</li>
+            <li>Комментарии начинаются с <code class="inline">#</code>.</li>
+          </ul>
+          <h3>3.2 Типы данных</h3>
+          <table><thead><tr><th>Тип</th><th>Пример</th><th>Чё это</th></tr></thead><tbody>
+            <tr><td><code>integer</code></td><td><code>0</code>, <code>42</code>, <code>-7</code></td><td>Целые числа</td></tr>
+            <tr><td><code>string</code></td><td><code>"Hello"</code></td><td>Строки в двойных кавычках</td></tr>
+            <tr><td><code>bool</code></td><td><code>true</code>, <code>false</code></td><td>Логика: да/нет</td></tr>
+          </tbody></table>
+          <h3>3.3 Переменные и присваивание</h3>
+          <pre>x = 10
+name = "Alex"
+ok = true</pre>
+          <p>Переменная появляется при первом присваивании. Директ и просто.</p>
+          <h3>3.4 Операторы</h3>
+          <table><thead><tr><th>Категория</th><th>Операторы</th><th>Пример</th></tr></thead><tbody>
+            <tr><td>Арифметика</td><td><code>+ - * /</code></td><td><code>a + b</code>, <code>a * 2</code></td></tr>
+            <tr><td>Сравнение</td><td><code>== != &lt; &gt; &lt;= &gt;=</code></td><td><code>x &gt; 0</code></td></tr>
+            <tr><td>Логика</td><td><code>and</code>, <code>or</code>, <code>not</code></td><td><code>x &gt; 0 and not done</code></td></tr>
+            <tr><td>Присваивание</td><td><code>=</code></td><td><code>x = 5</code></td></tr>
+          </tbody></table>
+          <div class="note"><strong>Заметка-то:</strong> <code>/</code> делает обычное деление (результат может быть дробным). Без хаоса.</div>
+          <h3>3.5 Вызов функций</h3>
+          <p>В SPL функции вызываются через фигурные скобки:</p>
+          <pre>print{"Hello"}
+print{42}</pre>
+          <h3>3.6 Условия (if / else)</h3>
+          <pre>if (x &gt; 0)
+  print{"positive"}
+else
+  print{"zero or negative"}
+end</pre>
+          <h3>3.7 Цикл (while)</h3>
+          <pre>i = 0
+while (i &lt; 3)
+  print{i}
+  i = i + 1
+end</pre>
+          <h3>3.8 Завершение программы</h3>
+          <pre>Give(Code: 0)</pre>
+          <p>Команда завершает программу и отдаёт код. Всё, вышли.</p>
+        </section>
+        <section class="card">
+          <h2>4. Встроенные функции и команды</h2>
+          <table><thead><tr><th>Имя</th><th>Синтаксис</th><th>Чё делает</th><th>Пример</th></tr></thead><tbody>
+            <tr><td><code>print</code></td><td><code>print{value}</code></td><td>Выводит значение в консоль</td><td><code>print{"Hello"}</code></td></tr>
+            <tr><td><code>input</code></td><td><code>input{"Prompt: "}</code></td><td>Читает строку из консоли</td><td><code>name = input{"Name: "}</code></td></tr>
+            <tr><td><code>Give</code></td><td><code>Give(Code: 0)</code></td><td>Завершает программу с кодом</td><td><code>Give(Code: 0)</code></td></tr>
+          </tbody></table>
+          <p class="muted">Функции <code>print</code> и <code>input</code> берутся из библиотеки <code>iostring</code>. Подключил — и юзай.</p>
+        </section>
+        <section class="card">
+          <h2>5. Библиотеки (.spplib)</h2>
+          <p>Библиотеки лежат в папке <code class="inline">libs/</code> и имеют расширение <code class="inline">.spplib</code>. В одном файле сразу и описание, и сама реализация. Удобно, без бурмалдодрома.</p>
+          <h3>5.1 Формат библиотеки</h3>
+          <pre>@lib name="iostring"
+@lib version="1.0"
+@lib description="Базовые функции ввода/вывода для SPL"
+
+[exports]
+print = builtin.print
+input = builtin.input
+
+[python]
+# Опционально: Python-функции библиотеки
+# def my_func(...): ...</pre>
+          <h3>5.2 Как это работает</h3>
+          <ul>
+            <li><code class="inline">@lib ...</code> — метаданные библиотеки.</li>
+            <li><code class="inline">[exports]</code> — имена, которые видны в SPL.</li>
+            <li><code class="inline">builtin.*</code> — привязка к встроенной функции runtime.</li>
+            <li><code class="inline">python.*</code> — привязка к функции из секции <code class="inline">[python]</code>.</li>
+            <li><code class="inline">!add(Lib "iostring")</code> загружает <code class="inline">libs/iostring.spplib</code>.</li>
+          </ul>
+          <h3>5.3 Пример своей библиотеки</h3>
+          <pre>@lib name="math"
+@lib version="1.0"
+@lib description="Простые математические функции для SPL"
+
+[exports]
+abs = python.abs_val
+pow = python.pow_val
+
+[python]
+def abs_val(x):
+    return abs(x)
+
+def pow_val(a, b):
+    return a ** b</pre>
+        </section>
+        <section class="card">
+          <h2>6. Примеры программ</h2>
+          <h3>Hello World</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  print{"Hello World!"}
+  Give(Code: 0)</pre>
+          <h3>Условия и bool</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  x = 7
+  is_big = x &gt; 5
+  if (is_big)
+    print{"x is big"}
+  else
+    print{"x is small"}
+  end
+  Give(Code: 0)</pre>
+          <h3>Цикл и арифметика</h3>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  i = 1
+  sum = 0
+  while (i &lt;= 5)
+    sum = sum + i
+    i = i + 1
+  end
+  print{"Sum 1..5 ="}
+  print{sum}
+  Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>7. Ошибки и диагностика</h2>
+          <p>Если словил ошибку — не апокалипсис-то. Интерпретатор покажет, где косяк (строка/колонка).</p>
+          <table><thead><tr><th>Тип ошибки</th><th>Чё случилось</th></tr></thead><tbody>
+            <tr><td>Syntax error</td><td>Кавычка/скобка потерялась, символ непонятный. Хаос в синтаксисе.</td></tr>
+            <tr><td>Name error</td><td>Неизвестная переменная или функция. Ч-то не найдено.</td></tr>
+            <tr><td>Type error</td><td>Тип не тот (например, буквы вместо числа в математике).</td></tr>
+            <tr><td>Runtime error</td><td>Деление на ноль, библиотека не найдена, вызов не сработал.</td></tr>
+          </tbody></table>
+          <p class="muted">Нуу-у, бывает. Поправил — и снова запуск-то.</p>
+        </section>
+        <section class="card">
+          <h2>8. Функции (function)</h2>
+          <p>Функции пишем после <code class="inline">registry(Main)</code>, потом юзаем в программе. Без хаоса.</p>
+          <pre>function(Name: say; input type: string = variable)
+  print{variable}
+  give(Func: end)</pre>
+          <ul>
+            <li><code class="inline">Name:</code> — имя функции.</li>
+            <li><code class="inline">input type:</code> — тип параметра (<code>string</code>, <code>integer</code>, <code>bool</code>, <code>any</code>).</li>
+            <li><code class="inline">= variable</code> — имя параметра.</li>
+            <li><code class="inline">give(Func: end)</code> — выход из функции, не из всей программы. Реально удобно.</li>
+          </ul>
+          <h3>Как вызвать</h3>
+          <p>Вызов: <code class="inline">func(name: ИМЯ; variable: значение)</code> — <code class="inline">name</code> задаёт функцию, <code class="inline">variable</code> передаёт значение. И <code class="inline">func{name: ИМЯ; variable: значение}</code> тоже работает. Реально чётко-то.</p>
+          <pre>!add(Lib "iostring")
+registry(Main)
+  func(name: say; variable: "Hello from function!")
+  Give(Code: 0)
+
+function(Name: say; input type: string = variable)
+  print{variable}
+  give(Func: end)</pre>
+        </section>
+        <section class="card">
+          <h2>9. Коды завершения Give(Code: N)</h2>
+          <p>Число в <code class="inline">Give(Code: N)</code> покажется и в компиляторе, и в <code>.exe</code>: разные коды — разные ошибки. Ясно-то.</p>
+          <table><thead><tr><th>Код</th><th>Чё означает</th></tr></thead><tbody>
+            <tr><td><code>0</code></td><td>Успех-то, всё чётко</td></tr>
+            <tr><td><code>1</code></td><td>Общая ошибка, апокалипсис-то</td></tr>
+            <tr><td><code>2</code></td><td>Ошибка ввода/файла, входъ-выходъ</td></tr>
+            <tr><td><code>3</code></td><td>Ошибка компиляции (синтаксис-хаос)</td></tr>
+            <tr><td><code>4</code></td><td>Ошибка выполнения, бурмалда</td></tr>
+            <tr><td><code>5</code></td><td>Ошибка имени, Ч-то не найдено</td></tr>
+            <tr><td><code>6</code></td><td>Ошибка типа, тип не тот</td></tr>
+            <tr><td><code>7</code></td><td>Ошибка библиотеки, фог-зона</td></tr>
+            <tr><td><code>8</code></td><td>Деление на ноль</td></tr>
+            <tr><td><code>9</code></td><td>Цикл зациклился, бесконечность</td></tr>
+            <tr><td><code>10</code> и другие</td><td>Код неизвестный, нуу-у</td></tr>
+          </tbody></table>
+        </section>
+        <section class="card">
+          <h2>10. Библиотеки (libs/)</h2>
+          <p>Библиотеки добавляют язык: в начале файла пишем <code class="inline">!add(Lib "имя")</code>. Можно подключить сразу несколько, без хаоса. Файлы лежат в <code class="inline">libs/</code> с расширением <code class="inline">.spplib</code>.</p>
+          <table><thead><tr><th>Библиотека</th><th>Зачем</th><th>Функции</th></tr></thead><tbody>
+            <tr><td><code class="inline">iostring</code></td><td>Ввод/вывод текста</td><td><code>print, input</code></td></tr>
+            <tr><td><code class="inline">math</code></td><td>Математика простая</td><td><code>abs, pow, max, min</code></td></tr>
+            <tr><td><code class="inline">time</code></td><td>Запрос времени и даты, пауза-то</td><td><code>now_time, now_date, timestamp, sleep, year, month, day, hour, minute, second, weekday, format_now</code></td></tr>
+            <tr><td><code class="inline">random</code></td><td>Случайные числа и выбор</td><td><code>random_int, random_float, random_bool, choice, shuffle, sample_list</code></td></tr>
+            <tr><td><code class="inline">string</code></td><td>Строки крутить</td><td><code>upper, lower, strip, replace, contains, starts_with, ends_with, length, split, reverse, join_text</code></td></tr>
+            <tr><td><code class="inline">list</code></td><td>Списки</td><td><code>make_list, size, first, last, push, pop, contains_item, sort_list, join_list</code></td></tr>
+            <tr><td><code class="inline">convert</code></td><td>Типы менять</td><td><code>to_int, to_float, to_str, to_bool, is_number, round_num, abs_num</code></td></tr>
+            <tr><td><code class="inline">file</code></td><td>Файлы читать/писать</td><td><code>read_file, write_file, append_file, file_exists, delete_file</code></td></tr>
+            <tr><td><code class="inline">system</code></td><td>Инфа о системе</td><td><code>os_name, cwd, list_dir, env_get, clear_screen, is_windows</code></td></tr>
+            <tr><td><code class="inline">json</code></td><td>JSON-то</td><td><code>to_json, parse_json, json_pretty</code></td></tr>
+                      <tr><td><code class="inline">geometry</code></td><td>Геометрия и числа-то</td><td><code>circle_area, circle_perimeter, rect_area, triangle_area, sqrt, factorial, gcd, lcm, is_prime</code></td></tr>
+            <tr><td><code class="inline">stats</code></td><td>Статистика по данным</td><td><code>mean, median, mode, sum_val, min_val, max_val, variance, std_dev, percent, count</code></td></tr>
+            <tr><td><code class="inline">crypto</code></td><td>Хеши и кодирование</td><td><code>md5, sha256, base64_encode, base64_decode, rot13, uuid_new</code></td></tr>
+            <tr><td><code class="inline">text_art</code></td><td>Оформление консоли</td><td><code>color, bold, banner, repeat_text, center_text, rule, rainbow</code></td></tr>
+            <tr><td><code class="inline">csv</code></td><td>CSV-таблицы</td><td><code>csv_parse, csv_format, csv_read, csv_save, csv_column, csv_row_count</code></td></tr>
+            <tr><td><code class="inline">log</code></td><td>Логи со временем</td><td><code>log_info, log_warn, log_error, log_debug, log_to_file, log_history</code></td></tr>
+            <tr><td><code class="inline">cli</code></td><td>Меню и прогресс в консоли</td><td><code>cli_pause, cli_confirm, cli_menu, cli_progress, cli_title, cli_clear</code></td></tr>
+            <tr><td><code class="inline">units</code></td><td>Единицы переводить</td><td><code>km_to_mi, mi_to_km, c_to_f, f_to_c, kg_to_lb, m_to_ft, sec_to_hms</code></td></tr>
+            <tr><td><code class="inline">regex</code></td><td>Регулярки и проверки</td><td><code>re_match, re_search, re_findall, re_sub, is_email, is_digits, is_alpha</code></td></tr>
+            <tr><td><code class="inline">timer</code></td><td>Секундомер-то</td><td><code>timer_start, timer_elapsed, timer_stop, timer_format</code></td></tr>
+          </tbody></table>
+          <h3>Пример: время, строки и случайное число</h3>
+          <pre>!add(Lib "iostring")
+!add(Lib "time")
+!add(Lib "string")
+!add(Lib "random")
+registry(Main)
+  print{"Date:"}
+  print{now_date()}
+  print{"Time:"}
+  print{now_time()}
+  print{upper("hello spl")}
+  print{random_int(1, 10)}
+  Give(Code: 0)</pre>
+          <h3>Пример: геометрия, статистика, хеш и единицы-то</h3>
+          <pre>!add(Lib "iostring")
+!add(Lib "list")
+!add(Lib "geometry")
+!add(Lib "stats")
+!add(Lib "crypto")
+!add(Lib "units")
+registry(Main)
+  print{"Circle area r=3:"}
+  print{circle_area(3)}
+  print{"Is 17 prime:"}
+  print{is_prime(17)}
+  print{"Mean:"}
+  print{mean(make_list(2, 4, 6, 8))}
+  print{"100 C in F:"}
+  print{c_to_f(100)}
+  print{"SHA256:"}
+  print{sha256("hello")}
+  Give(Code: 0)</pre>
+        </section>
+        <section class="card">
+          <h2>11. Конфиг (spl.config)</h2>
+          <p>В корне лежит <code class="inline">spl.config</code>: там параметры компилятора (<code class="inline">spl.py</code>) и <code class="inline">.exe</code>. Формат <code class="inline">ключ=значение // коммент</code>, можно и с <code class="inline">#</code>. Язык меняешь одной строкой: <code class="inline">lang=en</code> или <code class="inline">lang=ru</code>. Реально удобно-то.</p>
+          <pre>// Конфигурация SPL / SPL configuration
+lang=en // your language en or ru / ваш язык en или ru
+build_exe=true
+run_program=true
+clear_on_enter=true
+show_exit_code=true
+exe_pause=true
+exe_name=auto
+exe_output=dist
+exe_onefile=true
+libs_dir=libs
+loop_limit=1000000</pre>
+          <table><thead><tr><th>Параметр</th><th>Чё задаёт</th></tr></thead><tbody>
+            <tr><td><code class="inline">lang</code></td><td>en или ru — язык сообщений компилятора и .exe</td></tr>
+            <tr><td><code class="inline">build_exe</code></td><td>true/false — собирать .exe перед запуском</td></tr>
+            <tr><td><code class="inline">run_program</code></td><td>true/false — запускать программу после сборки</td></tr>
+            <tr><td><code class="inline">clear_on_enter</code></td><td>true/false — чистить терминал по Enter</td></tr>
+            <tr><td><code class="inline">show_exit_code</code></td><td>true/false — показывать описание Give(Code: N)</td></tr>
+            <tr><td><code class="inline">exe_pause</code></td><td>true/false — ждать Enter перед закрытием .exe</td></tr>
+            <tr><td><code class="inline">exe_name</code></td><td>auto или своё имя для .exe</td></tr>
+            <tr><td><code class="inline">exe_output</code></td><td>папка для .exe (по умолчанию dist)</td></tr>
+            <tr><td><code class="inline">exe_onefile</code></td><td>true/false — один файл .exe</td></tr>
+            <tr><td><code class="inline">libs_dir</code></td><td>папка с библиотеками .spplib</td></tr>
+            <tr><td><code class="inline">loop_limit</code></td><td>лимит итераций while, без бесконечности-то</td></tr>
+          </tbody></table>
+        </section>
+        <section class="card">
+          <h2>12. Независимый .exe</h2>
+          <p>Собранный <code class="inline">.exe</code> — совсем один, без папки-то. Внутри него хранится код программы, все библиотеки и настройки из <code class="inline">spl.config</code> (язык, пауза, лимиты).</p>
+          <ul>
+            <li>Не надо <code class="inline">spl.py</code>, папки <code class="inline">libs/</code> или <code class="inline">spl.config</code> рядом.</li>
+            <li>Кинул на флешку или в другую папку — и работает, всё в себе.</li>
+            <li>Перед закрытием жмёт Enter (рулит <code class="inline">exe_pause</code>).</li>
+            <li>Ошибки и коды <code class="inline">Give(Code: N)</code> показывает на языке из <code class="inline">lang</code>.</li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+
+    <footer>
+      SPL v0.1 — educational MVP implementation.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const buttons = Array.from(document.querySelectorAll('[data-lang-btn]'));
+      const blocks = Array.from(document.querySelectorAll('[data-lang]'));
+      const titles = {
+        ru: 'SPL (Simple Programming Language) — Документация v0.1',
+        en: 'SPL (Simple Programming Language) — Documentation v0.1',
+        zh: 'SPL（Simple Programming Language）— 文档 v0.1',
+        id: 'SPL (Simple Programming Language) — Dokumentasi v0.1',
+        ko: 'SPL (Simple Programming Language) — 문서 v0.1',
+        mu: 'SPL (Simple Programming Language) — Документация муринская v0.1'
+      };
+      const subtitles = {
+        ru: 'Простой учебный язык программирования с лёгким синтаксисом, реализованный на Python.',
+        en: 'A simple educational programming language with easy syntax, implemented in Python.',
+        zh: '一种语法简单的教学编程语言，基于 Python 实现。',
+        id: 'Bahasa pemrograman edukasi sederhana dengan sintaks mudah, diimplementasikan dengan Python.',
+        ko: 'Python으로 구현된, 문법이 쉬운 간단한 교육용 프로그래밍 언어.',
+        mu: 'Простой язык муринский, синтаксис лёгкий, работает на Python. Реально без апокалипсиса-то.'
+      };
+
+      function setLang(lang) {
+        buttons.forEach(b => b.classList.toggle('active', b.dataset.langBtn === lang));
+        blocks.forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+        document.getElementById('title').textContent = titles[lang] || titles.en;
+        document.getElementById('subtitle').textContent = subtitles[lang] || subtitles.en;
+        try { localStorage.setItem('spl-doc-lang', lang); } catch (e) {}
+      }
+
+      buttons.forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.langBtn)));
+      let saved = 'ru';
+      try { saved = localStorage.getItem('spl-doc-lang') || 'ru'; } catch (e) {}
+      if (!titles[saved]) saved = 'ru';
+      setLang(saved);
+    })();
+  </script>
+</body>
+</html>

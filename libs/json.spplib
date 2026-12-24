@@ -1,0 +1,20 @@
+@lib name="json"
+@lib version="1.0"
+@lib description="JSON-данные / JSON tools: to_json, parse_json, json_pretty"
+
+[exports]
+to_json = python.to_json
+parse_json = python.parse_json
+json_pretty = python.json_pretty
+
+[python]
+import json as _json
+
+def to_json(value):
+    return _json.dumps(value, ensure_ascii=False)
+
+def parse_json(text):
+    return _json.loads(str(text))
+
+def json_pretty(value):
+    return _json.dumps(value, ensure_ascii=False, indent=2)

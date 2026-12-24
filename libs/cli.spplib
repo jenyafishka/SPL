@@ -1,0 +1,51 @@
+@lib name="cli"
+@lib version="1.0"
+@lib description="Консольные подсказки / Console UI: cli_pause, cli_confirm, cli_menu, cli_progress, cli_title, cli_clear"
+
+[exports]
+cli_pause = python.cli_pause
+cli_confirm = python.cli_confirm
+cli_menu = python.cli_menu
+cli_progress = python.cli_progress
+cli_title = python.cli_title
+cli_clear = python.cli_clear
+
+[python]
+import os as _os
+
+def cli_pause(message="Press Enter to continue..."):
+    input(str(message))
+    return None
+
+def cli_confirm(message="Continue?"):
+    answer = input(str(message) + " [y/n]: ").strip().lower()
+    return answer in ("y", "yes", "д", "да")
+
+def cli_menu(title, options):
+    items = list(options)
+    print("== " + str(title) + " ==")
+    for i, item in enumerate(items, 1):
+        print(str(i) + ") " + str(item))
+    raw = input("Choice: ").strip()
+    try:
+        idx = int(raw) - 1
+        if 0 <= idx < len(items):
+            return items[idx]
+    except ValueError:
+        pass
+    return None
+
+def cli_progress(current, total, width=20):
+    total = max(1, int(total))
+    done = max(0, min(int(current), total))
+    filled = int(width * done / total)
+    bar = "#" * filled + "-" * (int(width) - filled)
+    return "[" + bar + "] " + str(int(100 * done / total)) + "%"
+
+def cli_title(text, ch="="):
+    line = str(ch) * (len(str(text)) + 4)
+    return line + "\n  " + str(text) + "  \n" + line
+
+def cli_clear():
+    _os.system("cls" if _os.name == "nt" else "clear")
+    return None

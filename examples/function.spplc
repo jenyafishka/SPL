@@ -1,0 +1,8 @@
+!add(Lib "iostring")
+registry(Main)
+  func(name: say; variable: "Hello from function!")
+  Give(Code: 0)
+
+function(Name: say; input type: string = variable)
+  print{variable}
+  give(Func: end)

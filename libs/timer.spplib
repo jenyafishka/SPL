@@ -1,0 +1,30 @@
+@lib name="timer"
+@lib version="1.0"
+@lib description="Секундомер / Stopwatch: timer_start, timer_elapsed, timer_stop, timer_format"
+
+[exports]
+timer_start = python.timer_start
+timer_elapsed = python.timer_elapsed
+timer_stop = python.timer_stop
+timer_format = python.timer_format
+
+[python]
+import time as _time
+_START = None
+
+def timer_start():
+    global _START
+    _START = _time.perf_counter()
+    return _START
+
+def timer_elapsed():
+    if _START is None:
+        raise ValueError("Timer was not started")
+    return round(_time.perf_counter() - _START, 6)
+
+def timer_stop():
+    value = timer_elapsed()
+    return value
+
+def timer_format(seconds, digits=3):
+    return str(round(float(seconds), max(0, int(digits)))) + "s"

@@ -1,0 +1,34 @@
+@lib name="system"
+@lib version="1.0"
+@lib description="Информация о системе / System info: os_name, cwd, list_dir, env_get, clear_screen, is_windows"
+
+[exports]
+os_name = python.os_name
+cwd = python.cwd
+list_dir = python.list_dir
+env_get = python.env_get
+clear_screen = python.clear_screen
+is_windows = python.is_windows
+
+[python]
+import os as _os
+import platform as _platform
+
+def os_name():
+    return _platform.system()
+
+def cwd():
+    return _os.getcwd()
+
+def list_dir(path="."):
+    return _os.listdir(str(path))
+
+def env_get(name, default=""):
+    return _os.environ.get(str(name), str(default))
+
+def clear_screen():
+    _os.system("cls" if _os.name == "nt" else "clear")
+    return None
+
+def is_windows():
+    return _os.name == "nt"

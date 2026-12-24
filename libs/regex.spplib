@@ -1,0 +1,37 @@
+@lib name="regex"
+@lib version="1.0"
+@lib description="Регулярные выражения и проверки / Regex and checks: re_match, re_search, re_findall, re_sub, is_email, is_digits, is_alpha"
+
+[exports]
+re_match = python.re_match
+re_search = python.re_search
+re_findall = python.re_findall
+re_sub = python.re_sub
+is_email = python.is_email
+is_digits = python.is_digits
+is_alpha = python.is_alpha
+
+[python]
+import re as _re
+
+def re_match(pattern, text):
+    return _re.match(str(pattern), str(text)) is not None
+
+def re_search(pattern, text):
+    m = _re.search(str(pattern), str(text))
+    return m.group(0) if m else ""
+
+def re_findall(pattern, text):
+    return _re.findall(str(pattern), str(text))
+
+def re_sub(pattern, repl, text):
+    return _re.sub(str(pattern), str(repl), str(text))
+
+def is_email(text):
+    return _re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", str(text)) is not None
+
+def is_digits(text):
+    return str(text).isdigit()
+
+def is_alpha(text):
+    return str(text).isalpha()

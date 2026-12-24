@@ -1,0 +1,40 @@
+@lib name="convert"
+@lib version="1.0"
+@lib description="Преобразование типов / Type conversion: to_int, to_float, to_str, to_bool, is_number, round_num, abs_num"
+
+[exports]
+to_int = python.to_int
+to_float = python.to_float
+to_str = python.to_str
+to_bool = python.to_bool
+is_number = python.is_number
+round_num = python.round_num
+abs_num = python.abs_num
+
+[python]
+def to_int(value):
+    return int(value)
+
+def to_float(value):
+    return float(value)
+
+def to_str(value):
+    if value is True:
+        return "true"
+    if value is False:
+        return "false"
+    return str(value)
+
+def to_bool(value):
+    if isinstance(value, str):
+        return value.strip().lower() not in ("", "0", "false", "no", "off")
+    return bool(value)
+
+def is_number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+def round_num(value, digits=0):
+    return round(float(value), int(digits))
+
+def abs_num(value):
+    return abs(value)

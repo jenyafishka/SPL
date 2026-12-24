@@ -1,0 +1,13 @@
+!add(Lib "iostring")
+!add(Lib "math")
+registry(Main)
+  x = -9
+  print{"abs(x) ="}
+  print{abs(x)}
+  print{"pow(2, 8) ="}
+  print{pow(2, 8)}
+  print{"max(3, 10) ="}
+  print{max(3, 10)}
+  print{"min(3, 10) ="}
+  print{min(3, 10)}
+  Give(Code: 0)

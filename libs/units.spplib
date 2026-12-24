@@ -1,0 +1,31 @@
+@lib name="units"
+@lib version="1.0"
+@lib description="Перевод единиц / Unit conversion: km_to_mi, mi_to_km, c_to_f, f_to_c, kg_to_lb, lb_to_kg, m_to_ft, ft_to_m, sec_to_hms"
+
+[exports]
+km_to_mi = python.km_to_mi
+mi_to_km = python.mi_to_km
+c_to_f = python.c_to_f
+f_to_c = python.f_to_c
+kg_to_lb = python.kg_to_lb
+lb_to_kg = python.lb_to_kg
+m_to_ft = python.m_to_ft
+ft_to_m = python.ft_to_m
+sec_to_hms = python.sec_to_hms
+
+[python]
+def km_to_mi(v): return float(v) * 0.621371
+def mi_to_km(v): return float(v) * 1.609344
+def c_to_f(v): return float(v) * 9 / 5 + 32
+def f_to_c(v): return (float(v) - 32) * 5 / 9
+def kg_to_lb(v): return float(v) * 2.20462
+def lb_to_kg(v): return float(v) / 2.20462
+def m_to_ft(v): return float(v) * 3.28084
+def ft_to_m(v): return float(v) / 3.28084
+
+def sec_to_hms(seconds):
+    total = max(0, int(float(seconds)))
+    h = total // 3600
+    m = (total % 3600) // 60
+    s = total % 60
+    return str(h).zfill(2) + ":" + str(m).zfill(2) + ":" + str(s).zfill(2)

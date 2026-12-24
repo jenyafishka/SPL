@@ -1,0 +1,46 @@
+@lib name="text_art"
+@lib version="1.0"
+@lib description="Оформление текста / Console styling: color, bold, banner, repeat_text, center_text, rule, rainbow"
+
+[exports]
+color = python.color_text
+bold = python.bold_text
+banner = python.banner_text
+repeat_text = python.repeat_text
+center_text = python.center_text
+rule = python.rule_line
+rainbow = python.rainbow_text
+
+[python]
+_COLORS = {
+    "red": "\033[91m", "green": "\033[92m", "yellow": "\033[93m",
+    "blue": "\033[94m", "magenta": "\033[95m", "cyan": "\033[96m",
+    "white": "\033[97m", "gray": "\033[90m", "reset": "\033[0m"
+}
+_RAINBOW = ["\033[91m", "\033[93m", "\033[92m", "\033[96m", "\033[94m", "\033[95m"]
+
+def color_text(text, name="green"):
+    code = _COLORS.get(str(name).lower(), _COLORS["green"])
+    return code + str(text) + _COLORS["reset"]
+
+def bold_text(text):
+    return "\033[1m" + str(text) + "\033[0m"
+
+def banner_text(text, ch="="):
+    line = str(ch) * (len(str(text)) + 4)
+    return line + "\n  " + str(text) + "  \n" + line
+
+def repeat_text(text, times=2):
+    return str(text) * max(0, int(times))
+
+def center_text(text, width=40):
+    return str(text).center(max(1, int(width)))
+
+def rule_line(width=40, ch="-"):
+    return str(ch) * max(1, int(width))
+
+def rainbow_text(text):
+    out = []
+    for i, c in enumerate(str(text)):
+        out.append(_RAINBOW[i % len(_RAINBOW)] + c)
+    return "".join(out) + _COLORS["reset"]

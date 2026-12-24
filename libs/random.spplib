@@ -1,0 +1,34 @@
+@lib name="random"
+@lib version="1.0"
+@lib description="Случайные числа и выбор / Random values: random_int, random_float, random_bool, choice, shuffle, sample_list"
+
+[exports]
+random_int = python.random_int
+random_float = python.random_float
+random_bool = python.random_bool
+choice = python.choice_item
+shuffle = python.shuffle_list
+sample_list = python.sample_list
+
+[python]
+import random as _random
+
+def random_int(a=0, b=100):
+    return _random.randint(int(a), int(b))
+
+def random_float():
+    return _random.random()
+
+def random_bool():
+    return _random.choice([True, False])
+
+def choice_item(items):
+    return _random.choice(list(items))
+
+def shuffle_list(items):
+    result = list(items)
+    _random.shuffle(result)
+    return result
+
+def sample_list(items, count=1):
+    return _random.sample(list(items), int(count))

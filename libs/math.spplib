@@ -1,0 +1,22 @@
+@lib name="math"
+@lib version="1.0"
+@lib description="Простые математические функции для SPL"
+
+[exports]
+abs = python.abs_val
+pow = python.pow_val
+max = python.max_val
+min = python.min_val
+
+[python]
+def abs_val(x):
+    return abs(x)
+
+def pow_val(a, b):
+    return a ** b
+
+def max_val(a, b):
+    return a if a >= b else b
+
+def min_val(a, b):
+    return a if a <= b else b

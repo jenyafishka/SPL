@@ -1,0 +1,12 @@
+!add(Lib "iostring")
+!add(Lib "time")
+registry(Main)
+  print{"Date:"}
+  print{now_date()}
+  print{"Time:"}
+  print{now_time()}
+  print{"Year:"}
+  print{year()}
+  print{"Formatted:"}
+  print{format_now("%d.%m.%Y %H:%M")}
+  Give(Code: 0)

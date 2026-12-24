@@ -1,0 +1,20 @@
+!add(Lib "iostring")
+!add(Lib "geometry")
+!add(Lib "stats")
+!add(Lib "list")
+!add(Lib "crypto")
+!add(Lib "units")
+!add(Lib "text_art")
+registry(Main)
+  print{banner("SPL LIBRARIES")}
+  print{"Circle area r=3:"}
+  print{circle_area(3)}
+  print{"Is 17 prime:"}
+  print{is_prime(17)}
+  print{"Mean:"}
+  print{mean(make_list(2, 4, 6, 8))}
+  print{"100 C in F:"}
+  print{c_to_f(100)}
+  print{"SHA256:"}
+  print{sha256("hello")}
+  Give(Code: 0)

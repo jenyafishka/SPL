@@ -1,0 +1,39 @@
+@lib name="csv"
+@lib version="1.0"
+@lib description="CSV-таблицы / CSV tables: csv_parse, csv_format, csv_read, csv_save, csv_column, csv_row_count"
+
+[exports]
+csv_parse = python.csv_parse
+csv_format = python.csv_format
+csv_read = python.csv_read
+csv_save = python.csv_save
+csv_column = python.csv_column
+csv_row_count = python.csv_row_count
+
+[python]
+import csv as _csv
+import io as _io
+
+def csv_parse(text):
+    return [list(row) for row in _csv.reader(_io.StringIO(str(text)))]
+
+def csv_format(rows):
+    buf = _io.StringIO()
+    _csv.writer(buf, lineterminator="\n").writerows(rows)
+    return buf.getvalue().rstrip("\n")
+
+def csv_read(path):
+    with open(str(path), "r", encoding="utf-8", newline="") as f:
+        return [list(row) for row in _csv.reader(f)]
+
+def csv_save(path, rows):
+    with open(str(path), "w", encoding="utf-8", newline="") as f:
+        _csv.writer(f, lineterminator="\n").writerows(rows)
+    return True
+
+def csv_column(rows, index=0):
+    idx = int(index)
+    return [list(row)[idx] for row in rows if len(list(row)) > idx]
+
+def csv_row_count(rows):
+    return len(list(rows))
