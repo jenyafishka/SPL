@@ -50,6 +50,8 @@ SPL/
 ├── build/              # Temporary build artifacts (cleaned after)
 ├── libs/               # Library files (.spplib)
 ├── docs/               # Documentation (index.html in 6 languages)
+├── premier.html        # Interactive 5-slide presentation
+├── premere.html        # Legacy premiere page
 └── examples/           # Example .spplc programs
 ```
 
@@ -127,7 +129,7 @@ SPL libraries have `.spplib` extension and live in `libs/`. Each library contain
 - **`[exports]`** - Function mappings to Python
 - **`[python]`** - Python implementation (optional, some use builtins)
 
-### Built-in Libraries (20 total)
+### Built-in Libraries (21 total)
 
 | Library | Purpose | Key Functions |
 |---------|---------|--------------|
@@ -150,7 +152,8 @@ SPL libraries have `.spplib` extension and live in `libs/`. Each library contain
 | `cli` | Console UI | `cli_menu`, `cli_progress`, `cli_confirm` |
 | `units` | Unit conversion | `km_to_mi`, `c_to_f`, `sec_to_hms` |
 | `regex` | Pattern matching | `re_match`, `is_email`, `is_digits` |
-| `timer` | Stopwatch | `timer_start`, `timer_elapsed`, `timer_stop` |
+| `timer` | Stopwatch | `timer_start`, `timer_elapsed`, `timer_stop`, `timer_format` |
+| `gui` | graphic interface | `button_create, input_field, show_message, get_input, clear_screen, draw_label, set_window_title, window_loop` |
 
 ### Creating Your Own Library
 
@@ -174,6 +177,7 @@ def another_func():
 ```
 
 After creating, use in your program:
+
 ```spl
 !add(Lib "mylib")
 registry(Main)
@@ -204,7 +208,7 @@ Create `spl.config` in the project root. Format: `key=value // comment` or `# co
 **Example `spl.config`:**
 ```ini
 # SPL Configuration
-lang=en // your language en or ru / ваш язык en или ru
+lang=en // your language en или ru
 build_exe=true
 run_program=true
 clear_on_enter=true
@@ -339,23 +343,36 @@ SPL/
 │   ├── errors.py       # Exit codes & messages
 │   ├── messages.py     # Localized strings (ru/en)
 │   └── config.py       # Config parsing
-├── libs/               # 20 .spplib libraries
+├── libs/               # 21 .spplib libraries
 │   ├── iostring.spplib
 │   ├── time.spplib
 │   ├── math.spplib
-│   ├── ... (17 more)
-│   └── geometry.spplib   # New
-│   └── stats.spplib      # New
+│   ├── ... (18 more)
+│   ├── geometry.spplib   # New
+│   ├── stats.spplib      # New
+│   ├── crypto.spplib     # New
+│   ├── text_art.spplib   # New
+│   ├── csv.spplib        # New
+│   ├── log.spplib        # New
+│   ├── cli.spplib        # New
+│   ├── units.spplib      # New
+│   ├── regex.spplib      # New
+│   ├── timer.spplib      # New
+│   └── gui.spplib        # New
 ├── dist/               # Built .exe files
 ├── build/              # Temporary build folder (cleaned after)
 ├── docs/               # Multi-language documentation
 │   └── index.html      # 6 languages, 12 sections
+├── premier.html        # Interactive presentation (5 slides)
+├── premere.html        # Legacy page
 └── examples/           # Example .spplc programs
     ├── hello.spplc
     ├── function.spplc
     ├── error_code.spplc
     ├── time_example.spplc
-    └── more_libs.spplc
+    ├── more_libs.spplc
+    ├── gui_demo.spplc
+    └── gui_basic.spplc
 ```
 
 ## 📄 GitHub Metadata
